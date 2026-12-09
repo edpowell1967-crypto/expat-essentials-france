@@ -77,6 +77,11 @@ and the initialization script creates the tables and sample products the first t
 the database volume is initialized. The named `postgres_data` volume keeps database
 data when the container stops.
 
+Start the Express API from the project root with `npm --prefix backend start`.
+It reads the database credentials from the root `.env` and listens on port `3001`.
+When Express runs inside the same Docker Compose network as PostgreSQL, set
+`DB_HOST=db`; when running it directly on Windows, use `DB_HOST=localhost`.
+
 ## GitHub Workflow
 
 New features will be developed on separate branches, committed with clear messages, and merged into `main` through pull requests.
