@@ -2,7 +2,7 @@
 
 **Helping Americans in France find familiar products and French alternatives.**
 
-**Author:** Ed Powell  
+**Author:** Wayne Ed Powell  
 **Project:** College capstone web application  
 **Status:** MVP in development
 
