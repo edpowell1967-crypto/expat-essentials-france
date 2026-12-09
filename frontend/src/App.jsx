@@ -1,66 +1,81 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 
-const categories = [
-  { name: 'Food', icon: '🥖', description: 'Pantry favorites & treats' },
-  { name: 'Household', icon: '🧺', description: 'Everyday home essentials' },
-  { name: 'Personal Care', icon: '🫧', description: 'Your daily routine, sorted' },
-]
-
-const products = [
-  {
-    category: 'Food',
-    american: 'Peanut butter',
-    french: 'Beurre de cacahuètes',
-    note: 'Look for “100% cacahuètes” for a simple, less-sweet option.',
-    icon: '🥜',
-    tag: 'Pantry staple',
+const categoryDetails = {
+  Food: {
+    icon: '🥖',
+    description: 'Pantry favorites & treats',
+    tag: 'Food favorite',
   },
-  {
-    category: 'Food',
-    american: 'Ranch dressing',
-    french: 'Sauce salade au yaourt',
-    note: 'A creamy, tangy yogurt dressing makes a lovely everyday swap.',
-    icon: '🥗',
-    tag: 'Easy swap',
+  Household: {
+    icon: '🧺',
+    description: 'Everyday home essentials',
+    tag: 'Home essential',
   },
-  {
-    category: 'Household',
-    american: 'Baking soda',
-    french: 'Bicarbonate de soude',
-    note: 'Find it in the household aisle or at a local pharmacy.',
-    icon: '🧼',
-    tag: 'Multi-purpose',
+  'Personal Care': {
+    icon: '🫧',
+    description: 'Your daily routine, sorted',
+    tag: 'Personal care',
   },
-  {
-    category: 'Household',
-    american: 'Paper towels',
-    french: 'Essuie-tout',
-    note: 'Usually sold in rolls at supermarkets and convenience shops.',
-    icon: '🧻',
-    tag: 'Household',
-  },
-  {
-    category: 'Personal Care',
-    american: 'Cotton swabs',
-    french: 'Coton-tiges',
-    note: 'You’ll often find paper-stem versions in French pharmacies.',
-    icon: '🌿',
-    tag: 'Pharmacy find',
-  },
-  {
-    category: 'Personal Care',
-    american: 'Moisturizer',
-    french: 'Crème hydratante',
-    note: 'Browse the skincare aisle or ask for a crème pour le visage.',
-    icon: '🧴',
-    tag: 'Daily care',
-  },
-]
+}
 
 function App() {
   const [search, setSearch] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('All')
+  const [products, setProducts] = useState([])
+  const [categories, setCategories] = useState([])
+  const [alternatives, setAlternatives] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    async function loadProductData() {
+      try {
+        const responses = await Promise.all([
+          fetch('/api/products', { signal: controller.signal }),
+          fetch('/api/categories', { signal: controller.signal }),
+          fetch('/api/alternatives', { signal: controller.signal }),
+        ])
+
+        if (responses.some((response) => !response.ok)) {
+          throw new Error('A product API request failed.')
+        }
+
+        const [productData, categoryData, alternativeData] = await Promise.all(
+          responses.map((response) => response.json()),
+        )
+
+        if (
+          !Array.isArray(productData) ||
+          !Array.isArray(categoryData) ||
+          !Array.isArray(alternativeData)
+        ) {
+          throw new Error('The product API returned data in an unexpected format.')
+        }
+
+        setProducts(productData)
+        setCategories(categoryData)
+        setAlternatives(alternativeData)
+      } catch (loadError) {
+        if (loadError.name !== 'AbortError') {
+          console.error('Failed to load product data:', loadError)
+          setError(
+            'We couldn’t load the essentials right now. Please check that the backend is running and try again.',
+          )
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsLoading(false)
+        }
+      }
+    }
+
+    loadProductData()
+
+    return () => controller.abort()
+  }, [])
 
   const normalizedSearch = search.trim().toLowerCase()
   const visibleProducts = products.filter((product) => {
@@ -68,9 +83,7 @@ function App() {
       selectedCategory === 'All' || product.category === selectedCategory
     const matchesSearch =
       !normalizedSearch ||
-      `${product.american} ${product.french} ${product.category} ${product.note}`
-        .toLowerCase()
-        .includes(normalizedSearch)
+      product.americanProduct.toLowerCase().includes(normalizedSearch)
 
     return matchesCategory && matchesSearch
   })
@@ -122,12 +135,12 @@ function App() {
             >
               <span className="search-icon" aria-hidden="true">⌕</span>
               <label className="visually-hidden" htmlFor="product-search">
-                Search American products or French alternatives
+                Search American products
               </label>
               <input
                 id="product-search"
                 type="search"
-                placeholder="Try “peanut butter” or “bicarbonate”…"
+                placeholder="Try “peanut butter” or “baking soda”…"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
               />
@@ -159,21 +172,28 @@ function App() {
             </button>
           </div>
           <div className="category-grid">
-            {categories.map((category, index) => (
-              <button
-                className={`category-card category-card-${index + 1}`}
-                key={category.name}
-                type="button"
-                onClick={() => chooseCategory(category.name)}
-              >
-                <span className="category-icon" aria-hidden="true">{category.icon}</span>
-                <span className="category-info">
-                  <strong>{category.name}</strong>
-                  <small>{category.description}</small>
-                </span>
-                <span className="category-arrow" aria-hidden="true">↗</span>
-              </button>
-            ))}
+            {categories.map((category, index) => {
+              const details = categoryDetails[category] || {
+                icon: '🛍️',
+                description: 'Everyday essentials',
+              }
+
+              return (
+                <button
+                  className={`category-card category-card-${index + 1}`}
+                  key={category}
+                  type="button"
+                  onClick={() => chooseCategory(category)}
+                >
+                  <span className="category-icon" aria-hidden="true">{details.icon}</span>
+                  <span className="category-info">
+                    <strong>{category}</strong>
+                    <small>{details.description}</small>
+                  </span>
+                  <span className="category-arrow" aria-hidden="true">↗</span>
+                </button>
+              )
+            })}
           </div>
         </section>
 
@@ -187,7 +207,7 @@ function App() {
             <span className="sample-note"><span aria-hidden="true">✦</span> A growing guide for everyday life</span>
           </div>
           <div className="filter-row" aria-label="Filter products by category">
-            {['All', ...categories.map((category) => category.name)].map((category) => (
+            {['All', ...categories].map((category) => (
               <button
                 className={`filter-chip${selectedCategory === category ? ' is-active' : ''}`}
                 key={category}
@@ -199,32 +219,67 @@ function App() {
               </button>
             ))}
           </div>
-          {visibleProducts.length > 0 ? (
+          {isLoading ? (
+            <div className="empty-state" role="status">
+              <p>Loading products and French alternatives…</p>
+            </div>
+          ) : error ? (
+            <div className="empty-state" role="alert">
+              <h3>We hit a little snag</h3>
+              <p>{error}</p>
+            </div>
+          ) : visibleProducts.length > 0 ? (
             <div className="product-grid">
-              {visibleProducts.map((product) => (
-                <article className="product-card" key={product.american}>
-                  <div className="product-card-top">
-                    <span className="product-icon" aria-hidden="true">{product.icon}</span>
-                    <span className="product-tag">{product.tag}</span>
-                  </div>
-                  <span className="product-category">{product.category}</span>
-                  <h3>{product.american}</h3>
-                  <div className="swap-line"><span /> YOUR FRENCH FIND <span /></div>
-                  <p className="french-name">{product.french}</p>
-                  <p className="product-note">{product.note}</p>
-                  <div className="product-card-footer">
-                    <span className="flag-dot" aria-hidden="true">🇫🇷</span>
-                    <span>Say it like a local</span>
-                    <span className="footer-arrow" aria-hidden="true">↗</span>
-                  </div>
-                </article>
-              ))}
+              {visibleProducts.map((product) => {
+                const details = categoryDetails[product.category] || {}
+                const productAlternatives = alternatives.filter(
+                  (alternative) => alternative.productId === product.id,
+                )
+
+                return (
+                  <article className="product-card" key={product.id}>
+                    <div className="product-card-top">
+                      <span className="product-icon" aria-hidden="true">
+                        {details.icon || '🛍️'}
+                      </span>
+                      <span className="product-tag">
+                        {details.tag || 'Everyday essential'}
+                      </span>
+                    </div>
+                    <span className="product-category">{product.category}</span>
+                    <h3>{product.americanProduct}</h3>
+                    <p className="product-note">{product.description}</p>
+                    {productAlternatives.length > 0 ? (
+                      productAlternatives.map((alternative) => (
+                        <div key={alternative.id}>
+                          <div className="swap-line"><span /> YOUR FRENCH FIND <span /></div>
+                          <p className="french-name">{alternative.frenchName}</p>
+                          <p className="product-note">{alternative.notes}</p>
+                        </div>
+                      ))
+                    ) : (
+                      <p className="product-note">
+                        No French alternative has been added yet.
+                      </p>
+                    )}
+                    <div className="product-card-footer">
+                      <span className="flag-dot" aria-hidden="true">🇫🇷</span>
+                      <span>Say it like a local</span>
+                      <span className="footer-arrow" aria-hidden="true">↗</span>
+                    </div>
+                  </article>
+                )
+              })}
             </div>
           ) : (
             <div className="empty-state" role="status">
               <span aria-hidden="true">🔎</span>
-              <h3>No matches just yet</h3>
-              <p>Try another search, or clear the category filter to browse everything.</p>
+              <h3>
+                {normalizedSearch
+                  ? 'No products match your search.'
+                  : 'No products in this category yet.'}
+              </h3>
+              <p>Try another product name, or clear the category filter to browse everything.</p>
               <button
                 className="text-button"
                 type="button"
