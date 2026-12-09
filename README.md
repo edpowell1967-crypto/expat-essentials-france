@@ -59,19 +59,23 @@ The project uses open-source technologies where practical, with Google Cloud req
 - `frontend/` - Website pages
 - `backend/` - API code
 - `docs/` - Project notes
-- `database/` - Planned database files
+- `database/` - PostgreSQL initialization SQL
+- `docker-compose.yml` - Local PostgreSQL container setup
 - `.github/workflows/` - Planned automation files
 
 ## Run Locally
 
-The setup is still being built. Once Docker configuration is ready:
+Start the local PostgreSQL database with Docker Compose:
 
-1. Install Git and Docker Desktop.
-2. Clone this repository to your computer.
-3. Open the project folder in VS Code.
-4. Run `docker compose up --build` in the terminal.
+1. Install Docker Desktop and make sure it is running.
+2. Copy `.env.example` to `.env` if `.env` does not already exist, then set a local database password.
+3. From the project root, run `docker compose up -d`.
+4. Check the container with `docker compose ps`.
 
-These steps will be tested and updated as development continues.
+PostgreSQL is available on `localhost:5432`. Docker reads the credentials from `.env`,
+and the initialization script creates the tables and sample products the first time
+the database volume is initialized. The named `postgres_data` volume keeps database
+data when the container stops.
 
 ## GitHub Workflow
 
