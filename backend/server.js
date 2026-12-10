@@ -3,7 +3,7 @@ const cors = require('cors')
 const pool = require('./db')
 
 const app = express()
-const PORT = 3001
+const PORT = process.env.PORT || 3001
 
 app.use(cors())
 
@@ -69,6 +69,6 @@ app.get('/api/alternatives', async (req, res) => {
   }
 })
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`Expat Essentials France API is running on port ${PORT}.`)
 })
