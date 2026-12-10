@@ -63,24 +63,25 @@ The project uses open-source technologies where practical, with Google Cloud req
 - `docker-compose.yml` - Local PostgreSQL container setup
 - `.github/workflows/` - Planned automation files
 
-## Run Locally
-
-Start the local PostgreSQL database with Docker Compose:
+## Run with Docker Compose
 
 1. Install Docker Desktop and make sure it is running.
-2. Copy `.env.example` to `.env` if `.env` does not already exist, then set a local database password.
-3. From the project root, run `docker compose up -d`.
-4. Check the container with `docker compose ps`.
+2. If `.env` does not exist, copy `.env.example` to `.env` and set a local database password.
+3. From the project root, run `docker compose up --build -d`.
+4. Open the website at [http://localhost:8080](http://localhost:8080).
+5. Check service status with `docker compose ps`.
 
-PostgreSQL is available on `localhost:5432`. Docker reads the credentials from `.env`,
-and the initialization script creates the tables and sample products the first time
-the database volume is initialized. The named `postgres_data` volume keeps database
-data when the container stops.
+The frontend is served by Nginx, which forwards `/api` requests to Express.
+Express waits for PostgreSQL to pass its health check before it starts. The API
+is available through the frontend at `http://localhost:8080/api`; Express listens
+on port `3001` inside the Compose network. PostgreSQL remains available at
+`localhost:5432` for local development tools.
 
-Start the Express API from the project root with `npm --prefix backend start`.
-It reads the database credentials from the root `.env` and listens on port `3001`.
-When Express runs inside the same Docker Compose network as PostgreSQL, set
-`DB_HOST=db`; when running it directly on Windows, use `DB_HOST=localhost`.
+Compose reuses the existing external database volume
+`expat-essentials-france_postgres_data`, preserving its tables and data. It will
+report an error rather than create a replacement if that volume is missing. To
+stop the services without deleting database data, run `docker compose down`.
+Do not add `-v` to that command, because it removes Docker volumes.
 
 ## GitHub Workflow
 
