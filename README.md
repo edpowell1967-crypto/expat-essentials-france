@@ -78,8 +78,8 @@ This limitation is documented because the course MVP instructions allow an attem
 - [GitHub repository](https://github.com/edpowell1967-crypto/expat-essentials-france)
 - [Google Cloud frontend](https://expat-essentials-frontend-184092474603.europe-west9.run.app)
 - [Google Cloud backend health check](https://expat-essentials-backend-184092474603.europe-west9.run.app/api/health)
-- **Jira project:** (https://edpowell1967.atlassian.net/jira/software/projects/EEF/boards/4/backlog?epics=visible&atlOrigin=eyJpIjoiN2ZhNDBiOTVmNDdjNGY1NmFlMDk5ZTIwODIzMTgzOGEiLCJwIjoiaiJ9)
-- **Confluence space:** (https://edpowell1967.atlassian.net/wiki/x/2QEB)
+- **Jira project:** No Public Access Allowed
+- **Confluence space:**(https://edpowell1967.atlassian.net/wiki/external/ZTE2MGFhNjZiZjZlNGU3NDhlMDVhOTU3ZWY1MzcxYzY)
 
 ## Run Locally
 
