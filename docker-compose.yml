@@ -36,6 +36,8 @@ services:
   frontend:
     build:
       context: ./frontend
+      args:
+        NGINX_CONFIG: nginx.conf
     container_name: expat-essentials-frontend
     restart: unless-stopped
     ports:
