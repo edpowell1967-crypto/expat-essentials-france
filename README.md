@@ -2,111 +2,113 @@
 
 **Helping Americans in France find familiar products and French alternatives.**
 
-**Author:** Wayne Ed Powell  
+**Author:** Ed Powell  
 **Project:** College capstone web application  
-**Status:** MVP in development
+**Status:** MVP working locally; frontend and backend deployed to Google Cloud Run
 
 ## About the Project
 
-Living in France, I have found that some everyday American products are hard to find. Expat Essentials France will help people search for familiar products, find French substitutes, and share useful recommendations in one place.
+As an American living in France, I have found that familiar products can be difficult to locate. Expat Essentials France helps users search for American products, discover French alternatives, and eventually share recommendations in one place.
 
-## Who It Helps
+## Target Users
 
 - Americans living in France
 - International students and military families
-- People moving to France
+- People relocating to France
 
-## Main Features
+## MVP Features
 
-1. Search for American products.
-2. Find suggested French alternatives.
-3. Browse products by category.
-4. Submit recommendations or corrections for review.
+- Search for American products
+- View French product alternatives
+- Browse product categories
+- Display product information from PostgreSQL through the Express API
 
-**Keeping information current:** Users will be able to suggest changes. An administrator will review updates before publishing. **No Amazon API connection is planned for the MVP.**
+**Keeping information current:** Community suggestions and administrator review are planned for a later phase. The MVP does **not** use the Amazon API.
 
 ## Technology Stack
 
-| Purpose | Technology |
+| Component | Technology |
 | --- | --- |
-| Frontend | React |
+| Frontend | React and Vite |
 | Backend | Node.js and Express |
-| Database | PostgreSQL |
-| Containers | Docker and Docker Compose |
+| Database | PostgreSQL 16 |
+| Local containers | Docker and Docker Compose |
 | Version control | Git and GitHub |
-| CI/CD | GitHub Actions |
-| Hosting | Google Cloud Run |
-| AI coding help | GitHub Copilot |
-| Task tracking | Jira |
+| Automated CI | GitHub Actions |
+| Cloud deployment | Google Cloud Run |
+| Container registry | Google Artifact Registry |
+| AI development assistance | GitHub Copilot |
+| Project management | Jira |
 | Documentation | Confluence |
 
-The project uses open-source technologies where practical, with Google Cloud required for deployment.
+Open-source technologies are used where practical, alongside required cloud and development services.
 
-## MVP Checklist
+## MVP Progress
 
-- [x] Choose the project idea and technology stack
-- [x] Create the GitHub repository
-- [ ] Build the homepage and product search
-- [ ] Create the backend and database
-- [ ] Add sample products and French alternatives
-- [ ] Run the app with Docker Compose
-- [ ] Add tests and a GitHub Actions workflow
-- [ ] Attempt Google Cloud deployment
-- [ ] Update Jira, Confluence, and this README
+- [x] Create GitHub repository and README
+- [x] Use feature branches, commits, and pull requests
+- [x] Build React homepage
+- [x] Build Express API
+- [x] Create PostgreSQL tables and load five sample products
+- [x] Connect React, Express, and PostgreSQL locally
+- [x] Build and run all three services with Docker Compose
+- [x] Test local website, search, and API endpoints
+- [x] Configure GitHub Actions and pass CI checks
+- [x] Deploy frontend to Google Cloud Run
+- [x] Deploy backend to Google Cloud Run
+- [x] Verify the public backend health endpoint
+- [ ] Connect the cloud backend to hosted PostgreSQL
+- [ ] Display live product data on the public website
+- [ ] Verify public Jira and Confluence links and finalize documentation
 
-## Project Folders
+## Current Deployment Status
 
-- `frontend/` - Website pages
-- `backend/` - API code
-- `docs/` - Project notes
-- `database/` - PostgreSQL initialization SQL
-- `docker-compose.yml` - Local PostgreSQL container setup
-- `.github/workflows/` - Planned automation files
+**Local application:** Working. React, Express, and PostgreSQL run together through Docker Compose. The homepage displays five products from the database, and local API tests passed.
 
-## Run with Docker Compose
+**Google Cloud frontend:** Deployed successfully. The homepage loads publicly, but product data does not appear yet.
 
-1. Install Docker Desktop and make sure it is running.
-2. If `.env` does not exist, copy `.env.example` to `.env` and set a local database password.
-3. From the project root, run `docker compose up --build -d`.
-4. Open the website at [http://localhost:8080](http://localhost:8080).
-5. Check service status with `docker compose ps`.
+**Google Cloud backend:** Deployed successfully. The `/api/health` endpoint responds. Database-backed API endpoints are not yet connected to a cloud database.
 
-The frontend is served by Nginx, which forwards `/api` requests to Express.
-Express waits for PostgreSQL to pass its health check before it starts. The API
-is available through the frontend at `http://localhost:8080/api`; Express listens
-on port `3001` inside the Compose network. PostgreSQL remains available at
-`localhost:5432` for local development tools.
+**Cloud database:** Not deployed. PostgreSQL currently runs in Docker on the developer's computer to avoid additional hosting costs during the MVP phase.
 
-Compose reuses the existing external database volume
-`expat-essentials-france_postgres_data`, preserving its tables and data. It will
-report an error rather than create a replacement if that volume is missing. To
-stop the services without deleting database data, run `docker compose down`.
-Do not add `-v` to that command, because it removes Docker volumes.
+This limitation is documented because the course MVP instructions allow an attempted cloud deployment while development continues.
 
-## GitHub Workflow
-
-New features will be developed on separate branches, committed with clear messages, and merged into `main` through pull requests.
-
-Example branch: `feature/product-search`  
-Example commit: `Add product search page`
-
-## AI Development
-
-GitHub Copilot will help with code, tests, debugging, and Docker configuration. I will review and test AI-generated code. Actual AI use and results will be recorded as development progresses.
-
-## Testing and Deployment
-
-I plan to test the frontend, API, database, and Docker setup. GitHub Actions will run automated checks. I will attempt deployment to Google Cloud Run and record the result, including any errors.
-
-**Google Cloud URL:** Pending
-
-## Project Links
+## Live Links
 
 - [GitHub repository](https://github.com/edpowell1967-crypto/expat-essentials-france)
-- **Jira project:** Add public link
-- **Confluence space:** Add public link
-- **Google Cloud app:** Add deployment link
+- [Google Cloud frontend](https://expat-essentials-frontend-184092474603.europe-west9.run.app)
+- [Google Cloud backend health check](https://expat-essentials-backend-184092474603.europe-west9.run.app/api/health)
+- **Jira project:** Add publicly viewable URL
+- **Confluence space:** Add publicly viewable URL
 
-## Future Ideas
+## Run Locally
 
-After the MVP, I may add user accounts, ratings, shopping guides, and optional affiliate links. These are not required for the first version.
+**Requirements:** Docker Desktop, Git, and a local `.env` file with database settings.
+
+1. Open the project folder in VS Code.
+2. Make sure Docker Desktop is running.
+3. From the project root, run `docker compose up -d --build`.
+4. Open the website at `http://localhost:8080`.
+5. Test the API at `http://localhost:8080/api/products`.
+6. Check containers with `docker compose ps`.
+7. Stop containers with `docker compose stop`.
+
+Do not use `docker compose down -v` unless you intend to remove stored database data.
+
+Keep the actual `.env` file out of GitHub. Use `.env.example` as a template without real secrets.
+
+## GitHub and AI Workflow
+
+Features were developed on separate branches and integrated using pull requests. GitHub Actions runs automated checks and builds. GitHub Copilot assisted with React components, Express routes, PostgreSQL integration, Docker configuration, Nginx, and CI workflow development. AI-generated changes were reviewed and tested locally.
+
+## Next Steps
+
+1. Decide on affordable cloud PostgreSQL hosting.
+2. Connect the deployed Express backend to the cloud database securely.
+3. Connect the public React frontend to the deployed backend.
+4. Add user suggestions and an administrator review process to keep information current.
+5. Complete Jira and Confluence documentation and verify public access.
+
+## Project Goal
+
+The long-term goal is to create a useful community resource that helps Americans living in France find familiar products and practical local alternatives.
