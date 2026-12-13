@@ -13,7 +13,7 @@ Dr. Molina has been invited by email to the project resources. The links below a
 
 - **GitHub repository:** [Expat Essentials France repository](https://github.com/edpowell1967-crypto/expat-essentials-france)
 - **Jira project and sprint board:** [Expat Essentials France Jira board](https://edpowell1967.atlassian.net/jira/software/c/projects/EEFM/boards/5/backlog?epics=visible&atlOrigin=eyJpIjoiM2JhZDUzYTk0MTdiNDFkNWE1NDI3ZGNjNTYxNWU5YTMiLCJwIjoiaiJ9)
-- **Confluence Project Overview:** [Project Overview](https://edpowell1967.atlassian.net/wiki/x/J4AX)
+- **Confluence Project Overview:** [Project Overview]https://edpowell1967.atlassian.net/wiki/spaces/~712020ce8b22f571dd40b885276b6b4fb63921/embed/1638402?atlOrigin=eyJpIjoiNGE5MDgwY2RkMTJiNDA1Y2IyMDk3ZGYwOWIyMzUwYTEiLCJwIjoiYyJ9
 
 **Access note:** Jira and Confluence require invited access; public access is not enabled. Confirm that the instructor invitation works before submission.
 
