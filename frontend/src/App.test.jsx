@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App.jsx'
 
@@ -15,6 +15,24 @@ const apiData = {
       americanProduct: 'Ranch dressing',
       description: 'A creamy dressing for salads and dips.',
       category: 'Food',
+    },
+    {
+      id: 3,
+      americanProduct: 'Baking soda',
+      description: 'A pantry and household staple.',
+      category: 'Household',
+    },
+    {
+      id: 4,
+      americanProduct: 'Paper towels',
+      description: 'Disposable towels for everyday cleaning.',
+      category: 'Household',
+    },
+    {
+      id: 5,
+      americanProduct: 'Cotton swabs',
+      description: 'Small cotton-tipped personal care sticks.',
+      category: 'Personal Care',
     },
   ],
   '/api/categories': ['Food', 'Household', 'Personal Care'],
@@ -40,6 +58,16 @@ function jsonResponse(data, ok = true) {
 function mockSuccessfulApi(overrides = {}) {
   const responses = { ...apiData, ...overrides }
   fetchMock.mockImplementation((url) => Promise.resolve(jsonResponse(responses[url])))
+}
+
+function getProductNames() {
+  return screen.getAllByRole('article').map((article) =>
+    within(article).getByRole('heading', { level: 3 }).textContent,
+  )
+}
+
+function silenceLoadErrors() {
+  vi.spyOn(console, 'error').mockImplementation(() => {})
 }
 
 describe('App', () => {
@@ -93,6 +121,54 @@ describe('App', () => {
     expect(screen.getByText('Purée de cacahuètes')).toBeInTheDocument()
   })
 
+  it('filters Food and Household products and restores all products', async () => {
+    mockSuccessfulApi()
+    render(<App />)
+
+    await screen.findByRole('heading', { name: 'Peanut butter' })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Food', exact: true }))
+    expect(getProductNames()).toEqual(['Peanut butter', 'Ranch dressing'])
+
+    fireEvent.click(screen.getByRole('button', { name: 'Household', exact: true }))
+    expect(getProductNames()).toEqual(['Baking soda', 'Paper towels'])
+
+    fireEvent.click(screen.getByRole('button', { name: 'All', exact: true }))
+    expect(getProductNames()).toEqual([
+      'Peanut butter',
+      'Ranch dressing',
+      'Baking soda',
+      'Paper towels',
+      'Cotton swabs',
+    ])
+  })
+
+  it('searches products and resets the search results', async () => {
+    mockSuccessfulApi()
+    render(<App />)
+
+    await screen.findByRole('heading', { name: 'Peanut butter' })
+    const search = screen.getByRole('searchbox', {
+      name: 'Search American products',
+    })
+
+    fireEvent.change(search, { target: { value: 'baking soda' } })
+    expect(getProductNames()).toEqual(['Baking soda'])
+
+    fireEvent.change(search, { target: { value: 'not a real product' } })
+    expect(
+      await screen.findByRole('heading', {
+        name: 'No products match your search.',
+      }),
+    ).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: /show all essentials/i }))
+    await screen.findByRole('heading', { name: 'Peanut butter' })
+
+    expect(search).toHaveValue('')
+    expect(getProductNames()).toHaveLength(5)
+  })
+
   it('shows the empty state when the product endpoint returns no products', async () => {
     mockSuccessfulApi({
       '/api/products': [],
@@ -110,7 +186,7 @@ describe('App', () => {
   })
 
   it('shows an error when an API request fails', async () => {
-    vi.spyOn(console, 'error').mockImplementation(() => {})
+    silenceLoadErrors()
     fetchMock.mockImplementation((url) => {
       if (url === '/api/products') {
         return Promise.reject(new TypeError('Network unavailable'))
@@ -126,8 +202,66 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: /try again/i })).toBeInTheDocument()
   })
 
+  it('shows an error when an API responds with HTTP 500', async () => {
+    silenceLoadErrors()
+    fetchMock.mockImplementation((url) =>
+      Promise.resolve(jsonResponse(apiData[url], url !== '/api/products')),
+    )
+    render(<App />)
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'We couldn’t load the essentials right now.',
+    )
+  })
+
+  it('shows an error when an API returns invalid product data', async () => {
+    silenceLoadErrors()
+    mockSuccessfulApi({
+      '/api/products': { error: 'Unexpected response shape' },
+    })
+    render(<App />)
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'We couldn’t load the essentials right now.',
+    )
+  })
+
+  it('shows an error when the categories endpoint fails', async () => {
+    silenceLoadErrors()
+    fetchMock.mockImplementation((url) => {
+      if (url === '/api/categories') {
+        return Promise.reject(new TypeError('Network unavailable'))
+      }
+
+      return Promise.resolve(jsonResponse(apiData[url]))
+    })
+    render(<App />)
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'We couldn’t load the essentials right now.',
+    )
+    expect(screen.queryByRole('article')).not.toBeInTheDocument()
+  })
+
+  it('shows an error when the alternatives endpoint fails', async () => {
+    silenceLoadErrors()
+    fetchMock.mockImplementation((url) => {
+      if (url === '/api/alternatives') {
+        return Promise.reject(new TypeError('Network unavailable'))
+      }
+
+      return Promise.resolve(jsonResponse(apiData[url]))
+    })
+    render(<App />)
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'We couldn’t load the essentials right now.',
+    )
+    expect(screen.queryByRole('article')).not.toBeInTheDocument()
+  })
+
   it('retries all endpoints and clears the error after a successful retry', async () => {
-    vi.spyOn(console, 'error').mockImplementation(() => {})
+    silenceLoadErrors()
     const attempts = new Map()
     fetchMock.mockImplementation((url) => {
       const attempt = (attempts.get(url) || 0) + 1
@@ -151,6 +285,45 @@ describe('App', () => {
     expect(attempts.get('/api/products')).toBe(2)
     expect(attempts.get('/api/categories')).toBe(2)
     expect(attempts.get('/api/alternatives')).toBe(2)
+  })
+
+  it('continues to show the error when a retry also fails', async () => {
+    silenceLoadErrors()
+    let productAttempts = 0
+    let rejectRetry
+    fetchMock.mockImplementation((url) => {
+      if (url === '/api/products') {
+        productAttempts += 1
+
+        if (productAttempts === 2) {
+          return new Promise((_resolve, reject) => {
+            rejectRetry = reject
+          })
+        }
+
+        return Promise.reject(new TypeError('Network unavailable'))
+      }
+
+      return Promise.resolve(jsonResponse(apiData[url]))
+    })
+    render(<App />)
+
+    expect(await screen.findByRole('alert')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /try again/i }))
+
+    await waitFor(() => expect(productAttempts).toBe(2))
+    expect(await screen.findByRole('status')).toHaveTextContent(
+      'Loading products and French alternatives…',
+    )
+
+    await act(async () => {
+      rejectRetry(new TypeError('Network unavailable'))
+    })
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'We couldn’t load the essentials right now.',
+    )
+    expect(productAttempts).toBe(2)
   })
 
   it('aborts in-flight API requests when unmounted', async () => {
