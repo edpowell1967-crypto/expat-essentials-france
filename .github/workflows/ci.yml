@@ -60,6 +60,10 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
+    concurrency:
+      group: expat-essentials-production
+      cancel-in-progress: false
+
     permissions:
       contents: read
       id-token: write
@@ -93,18 +97,110 @@ jobs:
           docker build -t "$IMAGE" ./frontend
           docker push "$IMAGE"
 
-      - name: Deploy backend
+      - name: Deploy, verify health, and rollback on failure
+        shell: bash
         run: |
-          gcloud run deploy expat-essentials-backend \
-            --image europe-west9-docker.pkg.dev/expat-essentials-france/expat-essentials/backend:${GITHUB_SHA} \
-            --region europe-west9 \
-            --project expat-essentials-france \
+          set -Eeuo pipefail
+
+          PROJECT=expat-essentials-france
+          REGION=europe-west9
+          BACKEND=expat-essentials-backend
+          FRONTEND=expat-essentials-frontend
+
+          BACKEND_IMAGE=europe-west9-docker.pkg.dev/$PROJECT/expat-essentials/backend:${GITHUB_SHA}
+          FRONTEND_IMAGE=europe-west9-docker.pkg.dev/$PROJECT/expat-essentials/frontend:${GITHUB_SHA}
+
+          get_revision() {
+            gcloud run services describe "$1" \
+              --project "$PROJECT" \
+              --region "$REGION" \
+              --format=json |
+              jq -r '.status.traffic[] | select(.percent == 100) | .revisionName' |
+              head -n 1
+          }
+
+          OLD_BACKEND=$(get_revision "$BACKEND")
+          OLD_FRONTEND=$(get_revision "$FRONTEND")
+
+          if [[ -z "$OLD_BACKEND" || -z "$OLD_FRONTEND" ]]; then
+            echo "Unable to identify previous revisions. Deployment stopped."
+            exit 1
+          fi
+
+          echo "Previous backend: $OLD_BACKEND"
+          echo "Previous frontend: $OLD_FRONTEND"
+
+          rollback() {
+            echo "Deployment failed. Restoring previous revisions."
+
+            gcloud run services update-traffic "$BACKEND" \
+              --to-revisions "$OLD_BACKEND=100" \
+              --project "$PROJECT" \
+              --region "$REGION" \
+              --quiet || true
+
+            gcloud run services update-traffic "$FRONTEND" \
+              --to-revisions "$OLD_FRONTEND=100" \
+              --project "$PROJECT" \
+              --region "$REGION" \
+              --quiet || true
+
+            echo "Rollback commands completed. Verify service health."
+          }
+
+          trap rollback ERR
+
+          echo "Deploying backend..."
+
+          gcloud run deploy "$BACKEND" \
+            --image "$BACKEND_IMAGE" \
+            --region "$REGION" \
+            --project "$PROJECT" \
             --quiet
 
-      - name: Deploy frontend
-        run: |
-          gcloud run deploy expat-essentials-frontend \
-            --image europe-west9-docker.pkg.dev/expat-essentials-france/expat-essentials/frontend:${GITHUB_SHA} \
-            --region europe-west9 \
-            --project expat-essentials-france \
+          echo "Deploying frontend..."
+
+          gcloud run deploy "$FRONTEND" \
+            --image "$FRONTEND_IMAGE" \
+            --region "$REGION" \
+            --project "$PROJECT" \
             --quiet
+
+          BACKEND_URL=$(gcloud run services describe "$BACKEND" \
+            --region "$REGION" \
+            --project "$PROJECT" \
+            --format='value(status.url)')
+
+          FRONTEND_URL=$(gcloud run services describe "$FRONTEND" \
+            --region "$REGION" \
+            --project "$PROJECT" \
+            --format='value(status.url)')
+
+          check_health() {
+            local url="$1"
+
+            for attempt in 1 2 3 4 5; do
+              if curl --fail --silent --show-error \
+                --max-time 15 "$url/api/health" |
+                grep -Fq "Expat Essentials France backend is running."; then
+                echo "Health check passed: $url"
+                return 0
+              fi
+
+              echo "Health check attempt $attempt failed."
+              sleep 10
+            done
+
+            echo "Health check failed: $url"
+            return 1
+          }
+
+          echo "Checking backend health..."
+          check_health "$BACKEND_URL"
+
+          echo "Checking frontend API proxy..."
+          check_health "$FRONTEND_URL"
+
+          trap - ERR
+
+          echo "Deployment completed successfully."
