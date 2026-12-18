@@ -1,108 +1,169 @@
 # Expat Essentials France
 
-**Helping Americans in France find familiar products and French alternatives.**
+A web application for Americans living in France to find familiar U.S. products, understand French equivalents, and browse practical shopping recommendations.
 
-## Project Overview
-Expat Essentials France is a web application designed to help Americans living in France find familiar American products, explore French alternatives, and make informed shopping decisions. The project grew from the practical challenges of adapting to everyday shopping in France.
+## Live application and project links
 
-- **Author:** Ed Powell
-- **Project:** College capstone web application
+- **Frontend:** https://expat-essentials-frontend-184092474603.europe-west9.run.app
+- **Backend health:** https://expat-essentials-backend-184092474603.europe-west9.run.app/api/health
+- **Products through frontend proxy:** https://expat-essentials-frontend-184092474603.europe-west9.run.app/api/products
+- **Source code:** https://github.com/edpowell1967-crypto/expat-essentials-france
+- **GitHub Actions:** https://github.com/edpowell1967-crypto/expat-essentials-france/actions
+- **Deployment pull request:** https://github.com/edpowell1967-crypto/expat-essentials-france/pull/12 (merged)
+- **Jira board:** [[INSERT VERIFIED JIRA PROJECT OR BOARD URL](https://edpowell1967.atlassian.net/jira/software/c/projects/EEFM/boards/5/backlog?epics=visible&issueParent=10115%2C10116&atlOrigin=eyJpIjoiZmEyODk1MTdjY2U4NDI1NzliYzgwNzZjYWZlMjk2YzYiLCJwIjoiaiJ9)]
+- **Confluence project overview:** [[INSERT VERIFIED CONFLUENCE URL](https://edpowell1967.atlassian.net/wiki/x/YoAC)]
 
-## Instructor Access: Dr. Molina
-Dr. Molina has been invited by email to the project resources. The links below are intended to provide direct access to the project evidence.
+> Verify that the Jira and Confluence links are accessible to the instructor. Invitations alone do not establish public viewing access.
 
-- **GitHub repository:** [Expat Essentials France repository](https://github.com/edpowell1967-crypto/expat-essentials-france)
-- **Jira project and sprint board:** [Expat Essentials France Jira board](https://edpowell1967.atlassian.net/jira/software/c/projects/EEFM/boards/5/backlog?epics=visible&atlOrigin=eyJpIjoiM2JhZDUzYTk0MTdiNDFkNWE1NDI3ZGNjNTYxNWU5YTMiLCJwIjoiaiJ9)
-- **Confluence Project Overview:** [Project Overview]https://edpowell1967.atlassian.net/wiki/spaces/~712020ce8b22f571dd40b885276b6b4fb63921/embed/1638402?atlOrigin=eyJpIjoiNGE5MDgwY2RkMTJiNDA1Y2IyMDk3ZGYwOWIyMzUwYTEiLCJwIjoiYyJ9
+## Project purpose and MVP
 
-**Access note:** Jira and Confluence require invited access; public access is not enabled. Confirm that the instructor invitation works before submission.
+People moving from the United States to France may not recognize local product names or know which French items can substitute for products they used at home. Expat Essentials France provides a searchable, approachable reference.
 
-## Problem and Target Users
-Americans relocating to France may struggle to recognize local equivalents of products they used in the United States. This app is intended for American expatriates and newcomers who need a simple way to browse products and discover potential substitutes.
+The current MVP supports:
 
-## Core Features and MVP Scope
-1. Browse a catalog of familiar American products.
-2. View product categories and descriptions.
-3. Discover suggested French alternatives when available.
-4. Access the application through a simple, responsive interface.
+- Browsing American products, descriptions, and categories.
+- Finding suggested French alternatives and practical notes.
+- Viewing the catalog through a React frontend backed by an Express API.
+- Accessing the deployed application in Google Cloud.
 
-The MVP focuses on browsing and displaying product information. **User accounts and affiliate links are not included in the current MVP scope.** Their inclusion in a later release is undecided.
-Community suggestions and administrator review are potential later enhancements. The MVP does not use the Amazon API.
+### Verified sample catalog
 
-## Technology Stack
+| American product | French alternative | Category |
+| --- | --- | --- |
+| Peanut butter | Beurre de cacahuètes | Food |
+| Ranch dressing | Sauce salade au yaourt | Food |
+| Baking soda | Bicarbonate de soude | Household |
+| Paper towels | Essuie-tout | Household |
+| Cotton swabs | Coton-tiges | Personal Care |
 
-| Component | Technology |
+On the deployed frontend's `/api/products` endpoint, all five sample products were returned successfully. The sample catalog covers three categories. The API response alone does not independently establish the database source of each record.
+
+## Technology stack
+
+| Layer | Technology |
 | --- | --- |
-| Frontend | React and Vite |
-| Backend | Node.js and Express REST API |
-| Database | PostgreSQL |
-| Local containers | Docker and Docker Compose |
-| Version control | Git and GitHub |
-| Automated CI | GitHub Actions |
-| Cloud deployment | Google Cloud Run |
+| Frontend | React, Vite |
+| Web serving and API proxy | Nginx |
+| Backend | Node.js, Express |
+| Data | PostgreSQL; Google Cloud SQL integration configured |
+| Local containers | Docker, Docker Compose |
 | Container registry | Google Artifact Registry |
-| AI development assistance | GitHub Copilot |
-| Project management | Jira |
-| Documentation | Confluence |
+| Cloud hosting | Google Cloud Run (`europe-west9`) |
+| Automation | GitHub Actions |
+| Cloud authentication | Workload Identity Federation |
+| Development assistance | Microsoft Copilot |
 
-## MVP Progress and Deployment Status
+### High-level architecture
 
-- [x] Build the React homepage and Express API.
-- [x] Create the PostgreSQL data layer and connect the application locally.
-- [x] Run the frontend, backend, and database with Docker Compose.
-- [x] Configure GitHub Actions and build the frontend and backend Docker images.
-- [x] Deploy the frontend and backend services to Google Cloud Run.
-- [x] Verify the deployed backend health endpoint.
-- [ ] Connect the deployed backend to hosted PostgreSQL.
-- [ ] Display live database-backed product data on the public website.
-- [ ] Confirm instructor access to Jira and Confluence.
+1. A browser requests the React application from the **frontend Cloud Run service**.
+2. Nginx serves the frontend and proxies requests under `/api/` to the **backend Cloud Run service**.
+3. Express handles health and product API requests and is configured for PostgreSQL access.
+4. Google Artifact Registry stores container images used by Cloud Run.
+5. GitHub Actions builds, checks, and deploys images after updates to `main`.
 
-The local application runs with Docker Compose and uses PostgreSQL. The frontend and backend are deployed to Cloud Run, but the deployed backend is not yet connected to hosted PostgreSQL. The frontend is publicly available, but live product data is not yet displayed there. The cloud database remains a future deployment step.
+## Production deployment
 
-## AI Integration Strategy
-GitHub Copilot supported planning, coding assistance, troubleshooting, documentation, and test development. It assisted with React components, Express routes, PostgreSQL integration, Docker and Nginx configuration, and the CI workflow. Suggestions were reviewed and tested locally; an AI-powered feature for end users is not implemented.
+**Google Cloud project:** `expat-essentials-france`  
+**Region:** `europe-west9`  
+**Services:** `expat-essentials-frontend`, `expat-essentials-backend`
 
-## Agile Planning and Evidence
-Jira contains, or should be updated to contain, the following evidence for instructor review:
-- 2–3 epics covering the major feature areas.
-- User stories in the format: “As a [user], I want [feature] so that [benefit].”
-- Actionable subtasks under each story.
-- Acceptance criteria for every story.
-- At least two scheduled sprints: **Sprint 1, MVP by Unit 12**; **Sprint 2, completed application by Unit 14**.
+### Latest verified production revisions
 
-The Confluence **Project Overview** should document the project proposal, technology choices, MVP scope, and links back to Jira and GitHub.
+| Service | Ready revision | Traffic |
+| --- | --- | --- |
+| Backend | `expat-essentials-backend-00003-sr5` | 100% |
+| Frontend | `expat-essentials-frontend-00005-7cj` | 100% |
 
-## Live Links
+The Cloud Run service listing identified `github-actions-deployer@expat-essentials-france.iam.gserviceaccount.com` as the deployer for both services, with deployment timestamps of **December 18, 2026, 10:03:39 UTC** (backend) and **10:03:49 UTC** (frontend). Revision identifiers are a verified snapshot and will change with future deployments.
 
-- [GitHub repository](https://github.com/edpowell1967-crypto/expat-essentials-france)
-- [Google Cloud frontend](https://expat-essentials-frontend-184092474603.europe-west9.run.app)
-- [Google Cloud backend health check](https://expat-essentials-backend-184092474603.europe-west9.run.app/api/health)
-- Jira and Confluence links are listed under [Instructor Access](#instructor-access-dr-molina); they require invited access.
+### Production API checks
 
-## Run Locally
+Run in Windows PowerShell:
 
-**Requirements:** Docker Desktop, Git, and a local `.env` file with database settings.
+```powershell
+Invoke-RestMethod -Uri "https://expat-essentials-backend-184092474603.europe-west9.run.app/api/health" -Method Get
+Invoke-RestMethod -Uri "https://expat-essentials-frontend-184092474603.europe-west9.run.app/api/health" -Method Get
+Invoke-RestMethod -Uri "https://expat-essentials-frontend-184092474603.europe-west9.run.app/api/products" -Method Get
+```
 
-1. Open the project folder in VS Code.
-2. Make sure Docker Desktop is running.
-3. From the project root, run `docker compose up -d --build`.
-4. Open the website at `http://localhost:8080`.
-5. Test the API at `http://localhost:8080/api/products`.
-6. Check containers with `docker compose ps`.
-7. Stop containers with `docker compose stop`.
+The two health endpoints previously returned `Expat Essentials France backend is running.` The products endpoint returned the five catalog entries above.
 
-Do not use `docker compose down -v` unless you intend to remove stored database data.
+## CI/CD with GitHub Actions
 
-Keep the actual `.env` file out of GitHub. Use `.env.example` as a template without real secrets.
+Workflow: `.github/workflows/ci.yml`
 
-## GitHub and AI Workflow
+### Continuous integration
 
-Features were developed on separate branches and integrated using pull requests. GitHub Actions runs frontend linting and a production build, checks backend JavaScript syntax, and builds both Docker images. Copilot suggestions were reviewed and tested locally.
+On pull requests and pushes to `main`, the `checks` job:
 
-## Next Steps
+1. Checks out the repository and sets up Node.js 22.
+2. Installs frontend dependencies, runs lint, and builds the React frontend.
+3. Installs backend dependencies, runs unit tests, and checks JavaScript syntax.
+4. Builds frontend and backend Docker images.
 
-1. Decide on affordable cloud PostgreSQL hosting.
-2. Connect the deployed Express backend to the cloud database securely.
-3. Connect the public React frontend to the deployed backend.
-4. Add user suggestions and an administrator review process to keep information current.
-5. Complete Jira and Confluence documentation and verify public access.
+### Continuous deployment
+
+On a push to `main`, the `deploy` job runs **only after `checks` succeeds**. It:
+
+1. Authenticates to Google Cloud using GitHub OIDC and Workload Identity Federation, without a stored long-lived service account key.
+2. Builds and pushes both container images to Artifact Registry, tagged with the Git commit SHA.
+3. Captures the previously serving backend and frontend revisions.
+4. Deploys both Cloud Run services.
+5. Checks the backend `/api/health` endpoint and the frontend's proxied `/api/health` endpoint with retries.
+6. Attempts to restore the prior revisions if a deployment or health-check step fails.
+
+Deployment concurrency is configured to avoid overlapping production deployment jobs. **Both CI and deployment jobs were reported green following the merge of Pull Request #12.** The Cloud Run service listing also confirmed the GitHub Actions deployer identity.
+
+### Rollback limitation
+
+Automatic rollback logic is **configured but has not been failure-tested**. It is a basic traffic-restoration mechanism, not a zero-downtime staged rollout. If rollback is triggered, confirm both service revisions and repeat the API health checks. A failure-injection or controlled rollback test remains future validation work.
+
+## Run locally
+
+Prerequisites: Docker Desktop and the required local environment configuration. From the repository root:
+
+```powershell
+docker compose config
+docker compose up --build -d
+docker compose ps
+```
+
+Use the ports specified in `docker-compose.yml` for the local frontend and API. To stop the stack:
+
+```powershell
+docker compose down
+```
+
+Do not commit `.env` files, passwords, service account keys, or other secrets.
+
+## Agile planning and assignment evidence
+
+The project has been organized using Jira and Confluence. The planning records should include epics, user stories, acceptance criteria, sprint work, and a future backlog. Keep those records aligned with the features actually implemented.
+
+Suggested submission evidence:
+
+- GitHub Actions run showing green **checks** and **deploy** jobs on `main`.
+- Cloud Run service listing showing both services and the GitHub Actions deployer.
+- Cloud Run revision/traffic output showing 100% traffic to the latest ready revisions.
+- Successful `/api/health` responses from backend and frontend proxy.
+- `/api/products` output showing five products and French alternatives.
+- Screenshot of the live frontend.
+- Jira sprint board and Confluence overview links, after access verification.
+
+## Current status and future backlog
+
+**Completed and verified:** Public frontend/backend deployments, sample product API, automated checks, automatic deployment after merge, and production health checks.
+
+**Configured but not independently validated:** Failure-triggered rollback behavior; complete end-to-end database provenance from the API output alone.
+
+**Potential next improvements:**
+
+- Test rollback safely and document recovery results.
+- Add deeper database and API integration checks.
+- Verify instructor access to Jira and Confluence.
+- Consider community product suggestions, moderation, reviews, and optional user accounts in later releases.
+- Review operational costs, monitoring, and database backup arrangements.
+
+## AI usage
+
+Microsoft Copilot was used to support planning, coding guidance, troubleshooting, documentation, and test development. Generated suggestions were reviewed and tested before use. No end-user AI feature is claimed as part of this MVP.
