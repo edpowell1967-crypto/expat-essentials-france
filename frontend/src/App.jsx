@@ -27,6 +27,7 @@ function App() {
   const [alternatives, setAlternatives] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
+  const [retryCount, setRetryCount] = useState(0)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -75,7 +76,7 @@ function App() {
     loadProductData()
 
     return () => controller.abort()
-  }, [])
+  }, [retryCount])
 
   const normalizedSearch = search.trim().toLowerCase()
   const visibleProducts = products.filter((product) => {
@@ -227,6 +228,17 @@ function App() {
             <div className="empty-state" role="alert">
               <h3>We hit a little snag</h3>
               <p>{error}</p>
+              <button
+                className="text-button"
+                type="button"
+                onClick={() => {
+                  setIsLoading(true)
+                  setError('')
+                  setRetryCount((count) => count + 1)
+                }}
+              >
+                Try again <span aria-hidden="true">→</span>
+              </button>
             </div>
           ) : visibleProducts.length > 0 ? (
             <div className="product-grid">
