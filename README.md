@@ -166,4 +166,4 @@ Suggested submission evidence:
 
 ## AI usage
 
-Microsoft Copilot was used to support planning, coding guidance, troubleshooting, documentation, and test development. Generated suggestions were reviewed and tested before use. No end-user AI feature is claimed as part of this MVP.
+GitHub Copilot, Gemini AI, Microsoft CoPilot were used to support planning, coding guidance, troubleshooting, documentation, and test development. Generated suggestions were reviewed and tested before use. No end-user AI feature is claimed as part of this MVP.
