@@ -199,8 +199,40 @@ jobs:
             return 1
           }
 
+          check_readiness() {
+            local url="$1"
+            local response
+            local status
+            local body
+
+            for attempt in 1 2 3 4 5; do
+              if response=$(curl --silent --show-error \
+                --max-time 15 \
+                --write-out '\n%{http_code}' "$url/api/ready"); then
+                status="${response##*$'\n'}"
+                body="${response%$'\n'*}"
+
+                if [[ "$status" == "200" ]] &&
+                  jq -e '.status == "ready" and .database == "connected"' \
+                    <<< "$body" >/dev/null 2>&1; then
+                  echo "Readiness check passed: $url"
+                  return 0
+                fi
+              fi
+
+              echo "Readiness check attempt $attempt failed."
+              sleep 10
+            done
+
+            echo "Readiness check failed: $url"
+            return 1
+          }
+
           echo "Checking backend health..."
           check_health "$BACKEND_URL"
+
+          echo "Checking backend database readiness..."
+          check_readiness "$BACKEND_URL"
 
           echo "Checking frontend API proxy..."
           check_health "$FRONTEND_URL"
