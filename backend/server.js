@@ -11,6 +11,22 @@ app.get('/api/health', (req, res) => {
   res.json({ message: 'Expat Essentials France backend is running.' })
 })
 
+app.get('/api/ready', async (req, res) => {
+  try {
+    await pool.query('SELECT 1')
+    res.status(200).json({
+      status: 'ready',
+      database: 'connected',
+    })
+  } catch {
+    console.error('Database readiness check failed.')
+    res.status(503).json({
+      status: 'not_ready',
+      database: 'unavailable',
+    })
+  }
+})
+
 app.get('/api/products', async (req, res) => {
   try {
     const result = await pool.query(`
