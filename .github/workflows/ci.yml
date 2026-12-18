@@ -33,6 +33,10 @@ jobs:
         run: npm run lint
         working-directory: frontend
 
+      - name: Test the frontend
+        run: npm test
+        working-directory: frontend
+
       - name: Build the frontend
         run: npm run build
         working-directory: frontend
