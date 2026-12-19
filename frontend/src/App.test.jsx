@@ -170,6 +170,7 @@ describe('App', () => {
   })
 
   it.each([
+    ['American product name', 'peanut butter', ['Peanut butter']],
     ['French alternative', 'beurre de cacahuètes', ['Peanut butter']],
     ['category', 'personal care', ['Cotton swabs']],
     ['product description', 'familiar spread for toast', ['Peanut butter']],
@@ -187,6 +188,57 @@ describe('App', () => {
     )
 
     expect(getProductNames()).toEqual(expectedProducts)
+  })
+
+  it('combines search results with the selected category filter', async () => {
+    mockSuccessfulApi()
+    render(<App />)
+
+    await screen.findByRole('heading', { name: 'Peanut butter' })
+    fireEvent.click(screen.getByRole('button', { name: 'Household', exact: true }))
+    fireEvent.change(
+      screen.getByRole('searchbox', { name: 'Search American products' }),
+      { target: { value: 'pantry' } },
+    )
+
+    expect(getProductNames()).toEqual(['Baking soda'])
+  })
+
+  it('safely searches when product and alternative fields are null or missing', async () => {
+    mockSuccessfulApi({
+      '/api/products': [
+        null,
+        {
+          id: 1,
+          americanProduct: 'Peanut butter',
+          category: null,
+          description: null,
+        },
+        {
+          id: 2,
+          americanProduct: 'Baking soda',
+          category: 'Household',
+        },
+      ],
+      '/api/alternatives': [
+        null,
+        {
+          id: 1,
+          productId: 1,
+          frenchName: null,
+          notes: undefined,
+        },
+      ],
+    })
+    render(<App />)
+
+    await screen.findByRole('heading', { name: 'Peanut butter' })
+    fireEvent.change(
+      screen.getByRole('searchbox', { name: 'Search American products' }),
+      { target: { value: 'peanut' } },
+    )
+
+    expect(getProductNames()).toEqual(['Peanut butter'])
   })
 
   it('does not duplicate product cards when a product has multiple alternatives', async () => {

@@ -80,13 +80,23 @@ function App() {
 
   const normalizedSearch = search.trim().toLowerCase()
   const uniqueProducts = Array.from(
-    new Map(products.map((product) => [product.id, product])).values(),
+    new Map(
+      products
+        .filter(
+          (product) =>
+            product &&
+            typeof product === 'object' &&
+            product.id !== null &&
+            product.id !== undefined,
+        )
+        .map((product) => [product.id, product]),
+    ).values(),
   )
   const visibleProducts = uniqueProducts.filter((product) => {
     const matchesCategory =
       selectedCategory === 'All' || product.category === selectedCategory
     const productAlternatives = alternatives.filter(
-      (alternative) => alternative.productId === product.id,
+      (alternative) => alternative?.productId === product.id,
     )
     const searchableText = [
       product.americanProduct,
@@ -262,7 +272,7 @@ function App() {
               {visibleProducts.map((product) => {
                 const details = categoryDetails[product.category] || {}
                 const productAlternatives = alternatives.filter(
-                  (alternative) => alternative.productId === product.id,
+                  (alternative) => alternative?.productId === product.id,
                 )
 
                 return (
