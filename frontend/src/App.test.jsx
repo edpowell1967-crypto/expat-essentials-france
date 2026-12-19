@@ -169,6 +169,60 @@ describe('App', () => {
     expect(getProductNames()).toHaveLength(5)
   })
 
+  it.each([
+    ['French alternative', 'beurre de cacahuètes', ['Peanut butter']],
+    ['category', 'personal care', ['Cotton swabs']],
+    ['product description', 'familiar spread for toast', ['Peanut butter']],
+    ['alternative notes', '100% peanuts', ['Peanut butter']],
+    ['case-insensitive text', 'PEANUT BUTTER', ['Peanut butter']],
+    ['leading and trailing spaces', '  baking soda  ', ['Baking soda']],
+  ])('searches by %s', async (_field, query, expectedProducts) => {
+    mockSuccessfulApi()
+    render(<App />)
+
+    await screen.findByRole('heading', { name: 'Peanut butter' })
+    fireEvent.change(
+      screen.getByRole('searchbox', { name: 'Search American products' }),
+      { target: { value: query } },
+    )
+
+    expect(getProductNames()).toEqual(expectedProducts)
+  })
+
+  it('does not duplicate product cards when a product has multiple alternatives', async () => {
+    const peanutButter = apiData['/api/products'][0]
+    mockSuccessfulApi({
+      '/api/products': [
+        peanutButter,
+        {
+          ...peanutButter,
+          frenchAlternative: 'Purée de cacahuètes',
+          alternativeNotes: 'Another local label to look for.',
+        },
+      ],
+      '/api/alternatives': [
+        ...apiData['/api/alternatives'],
+        {
+          id: 2,
+          productId: 1,
+          frenchName: 'Purée de cacahuètes',
+          notes: 'Another local label to look for.',
+        },
+      ],
+    })
+    render(<App />)
+
+    await screen.findByText('Beurre de cacahuètes')
+    fireEvent.change(
+      screen.getByRole('searchbox', { name: 'Search American products' }),
+      { target: { value: 'purée' } },
+    )
+
+    expect(getProductNames()).toEqual(['Peanut butter'])
+    expect(screen.getByText('Beurre de cacahuètes')).toBeInTheDocument()
+    expect(screen.getByText('Purée de cacahuètes')).toBeInTheDocument()
+  })
+
   it('shows the empty state when the product endpoint returns no products', async () => {
     mockSuccessfulApi({
       '/api/products': [],
