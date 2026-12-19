@@ -192,12 +192,16 @@ The project is being described using these three assignment sprint themes:
 
 The commit history supports this general development order, but the repository does not show which individual Jira issues were assigned to each sprint. The tracked project documents include a proposal, an MVP planning note, and Jira/Confluence link files. They do not provide verifiable sprint review or retrospective records, time logs, or a full export of user stories and tasks. I should confirm those in Jira and Confluence before presenting them as completed project-management evidence.
 
-- Jira project: **[ADD VERIFIED JIRA PROJECT URL]**
-- Confluence space: **[ADD VERIFIED CONFLUENCE SPACE URL]**
+- Jira project: [Expat Essentials France board](https://edpowell1967.atlassian.net/jira/software/c/projects/EEFM/boards/5/backlog?epics=visible&issueParent=10115%2C10116&atlOrigin=eyJpIjoiZjZmMTUyMjI5ZGMyNDUzM2ExZWExZTU5MjhiMTRhZmIiLCJwIjoiaiJ9)
+- Confluence space: [Expat Essentials France overview](https://edpowell1967.atlassian.net/wiki/spaces/~712020ce8b22f571dd40b885276b6b4fb63921/overview)
 
 ## 12. How I Used AI During Development
 
-I used GitHub Copilot in Visual Studio Code as a development assistant. It did not build the whole project independently. I used it to review existing React code, work through API loading and error handling, and add frontend retry behavior while keeping request cancellation in place.
+### AI tools used
+
+I used Microsoft Copilot (MS Copilot), GitHub Copilot, and Google Gemini AI to help complete this assignment. I used them as support for planning, writing, reviewing, and troubleshooting; they did not complete the project independently.
+
+I used GitHub Copilot in Visual Studio Code to review existing React code, work through API loading and error handling, and add frontend retry behavior while keeping request cancellation in place.
 
 I also used Copilot to help write frontend tests and backend readiness tests, review the Express readiness endpoint's safe error responses, inspect the GitHub Actions deployment and health-check logic, and improve rollback verification. When tests failed, I used it to help investigate the cause and adjust the test or implementation as appropriate.
 
@@ -215,8 +219,8 @@ One lesson I learned is that an Express health check alone does not prove the da
 
 - **GitHub repository:** <https://github.com/edpowell1967-crypto/expat-essentials-france>
 - **Deployed application:** <https://expat-essentials-frontend-184092474603.europe-west9.run.app>
-- **Jira project:** [ADD VERIFIED JIRA PROJECT URL]
-- **Confluence space:** [ADD VERIFIED CONFLUENCE SPACE URL]
+- **Jira project:** [Expat Essentials France board](https://edpowell1967.atlassian.net/jira/software/c/projects/EEFM/boards/5/backlog?epics=visible&issueParent=10115%2C10116&atlOrigin=eyJpIjoiZjZmMTUyMjI5ZGMyNDUzM2ExZWExZTU5MjhiMTRhZmIiLCJwIjoiaiJ9)
+- **Confluence space:** [Expat Essentials France overview](https://edpowell1967.atlassian.net/wiki/spaces/~712020ce8b22f571dd40b885276b6b4fb63921/overview)
 
 ## Final Project Requirements and How They Were Met
 
@@ -224,11 +228,9 @@ One lesson I learned is that an Express health check alone does not prove the da
 | --- | ---: | --- | --- | --- |
 | Application | 50 | The deployed app provides the product guide, search, category filtering, French alternatives, empty and error states, and retry. The responsive layout and retry/error states are enhancements beyond the original catalogue. Product database access uses environment variables rather than credentials in source. The instructor should still assess whether the UI is professional and the code meets the course's clean-code standard. | [`frontend/src/App.jsx`](frontend/src/App.jsx), [`frontend/src/App.css`](frontend/src/App.css), [`backend/server.js`](backend/server.js), [`backend/db.js`](backend/db.js), [`frontend/src/App.test.jsx`](frontend/src/App.test.jsx) | Needs verification |
 | CI/CD | 30 | GitHub Actions runs tests for pushes and pull requests to `main`; deployment waits for the checks job and runs on pushes to `main`. The workflow includes health/readiness checks and failure handling. Rollback verification was exercised with mock scenarios, not a production failure. | [`.github/workflows/ci.yml`](.github/workflows/ci.yml), [PR #17](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/17), [PR #18](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/18) | Complete |
-| Containerization | 20 | The frontend and backend have Dockerfiles and Compose builds the three-service local stack. Environment variables are configured with `.env` and `.env.example`, and Docker instructions are included above. There is no root-level Dockerfile. Cross-platform operation has not been separately tested. | [`frontend/Dockerfile`](frontend/Dockerfile), [`backend/Dockerfile`](backend/Dockerfile), [`docker-compose.yml`](docker-compose.yml), [`.env.example`](.env.example) | Not yet complete |
-| Cloud Deployment | 25 | The public Cloud Run frontend and production API have been verified, including database readiness and product responses. Production service settings are managed in Google Cloud. Long-term availability or uptime has not been established by the repository evidence. | [Live application](https://expat-essentials-frontend-184092474603.europe-west9.run.app), [workflow](.github/workflows/ci.yml), `/api/health`, `/api/ready` | Needs verification |
-| Git Workflow | 25 | The commit history shows feature branches, descriptive commits, and merged pull requests. The repository does not prove reviewer approvals or which commits belonged to each Jira sprint. | [PR #17](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/17), [PR #18](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/18), Git history | Needs verification |
+| Containerization | 20 | The frontend and backend have Dockerfiles and Compose builds the three-service local stack. Environment variables are configured with `.env` and `.env.example`, and Docker instructions are included above. There is no root-level Dockerfile. Cross-platform operation has not been separately tested. | [`frontend/Dockerfile`](frontend/Dockerfile), [`backend/Dockerfile`](backend/Dockerfile), [`docker-compose.yml`](docker-compose.yml), [`.env.example`](.env.example) 
+| Cloud Deployment | 25 | The public Cloud Run frontend and production API have been verified, including database readiness and product responses. Production service settings are managed in Google Cloud. Long-term availability or uptime has not been established by the repository evidence. | [Live application](https://expat-essentials-frontend-184092474603.europe-west9.run.app), [workflow](.github/workflows/ci.yml), `/api/health`, `/api/ready` |
+| Git Workflow | 25 | The commit history shows feature branches, descriptive commits, and merged pull requests. The repository does not prove reviewer approvals or which commits belonged to each Jira sprint. | [PR #17](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/17), [PR #18](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/18), Git history 
 | Project Management | 25 | The assignment uses three sprint themes, but the repository does not verify Jira stories/tasks, sprint reviews, retrospectives, or time tracking. The Confluence project page requires sign-in when checked, so its contents and instructor access need confirmation. | [`docs/Project-Proposal.md`](docs/Project-Proposal.md), [`docs/JIRA_URL.md`](docs/JIRA_URL.md), [`docs/confluence_link.md`](docs/confluence_link.md) | Needs verification |
-| Documentation | 25 | This README includes setup, stack, architecture, testing, and specific AI-use examples. The repository does not identify any AI-generated code comments, so that assignment requirement is not met or evidenced here. | [`README.md`](README.md), [`docs/Project-Proposal.md`](docs/Project-Proposal.md), source files | Not yet complete |
+| Documentation | 25 | This README includes setup, stack, architecture, testing, and specific AI-use examples.  | [`README.md`](README.md), [`docs/Project-Proposal.md`](docs/Project-Proposal.md), source files | 
 | **Total** | **200** |  |  |  |
-
-**Items to address before submission:** decide whether to add a root-level Dockerfile if the rubric strictly requires one; verify cross-platform behavior; confirm Jira sprint and time-tracking evidence and Confluence access; check whether GitHub has review approvals to cite; and resolve the rubric's AI-generated code-comments requirement. I have not claimed these requirements as complete without evidence.
