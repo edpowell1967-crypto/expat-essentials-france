@@ -135,21 +135,68 @@ jobs:
           echo "Previous frontend: $OLD_FRONTEND"
 
           rollback() {
+            local original_status=$?
+            trap - ERR
+
             echo "Deployment failed. Restoring previous revisions."
 
-            gcloud run services update-traffic "$BACKEND" \
+            local command_status
+            local actual_backend=""
+            local actual_frontend=""
+            local backend_verified=false
+            local frontend_verified=false
+
+            if gcloud run services update-traffic "$BACKEND" \
               --to-revisions "$OLD_BACKEND=100" \
               --project "$PROJECT" \
               --region "$REGION" \
-              --quiet || true
+              --quiet; then
+              echo "Backend rollback command completed."
+            else
+              command_status=$?
+              echo "Backend rollback command failed with status $command_status."
+            fi
 
-            gcloud run services update-traffic "$FRONTEND" \
+            if gcloud run services update-traffic "$FRONTEND" \
               --to-revisions "$OLD_FRONTEND=100" \
               --project "$PROJECT" \
               --region "$REGION" \
-              --quiet || true
+              --quiet; then
+              echo "Frontend rollback command completed."
+            else
+              command_status=$?
+              echo "Frontend rollback command failed with status $command_status."
+            fi
 
-            echo "Rollback commands completed. Verify service health."
+            if actual_backend=$(get_revision "$BACKEND"); then
+              if [[ "$actual_backend" == "$OLD_BACKEND" ]]; then
+                echo "Backend rollback verification passed: $actual_backend receives 100% of traffic."
+                backend_verified=true
+              else
+                echo "Backend rollback verification failed: expected $OLD_BACKEND, found ${actual_backend:-no revision with 100% traffic}."
+              fi
+            else
+              echo "Backend rollback verification failed: unable to query traffic."
+            fi
+
+            if actual_frontend=$(get_revision "$FRONTEND"); then
+              if [[ "$actual_frontend" == "$OLD_FRONTEND" ]]; then
+                echo "Frontend rollback verification passed: $actual_frontend receives 100% of traffic."
+                frontend_verified=true
+              else
+                echo "Frontend rollback verification failed: expected $OLD_FRONTEND, found ${actual_frontend:-no revision with 100% traffic}."
+              fi
+            else
+              echo "Frontend rollback verification failed: unable to query traffic."
+            fi
+
+            if [[ "$backend_verified" == true && "$frontend_verified" == true ]]; then
+              echo "Rollback verified: both services are serving their previous revisions."
+            else
+              echo "Rollback verification failed for one or more services."
+            fi
+
+            return "$original_status"
           }
 
           trap rollback ERR
