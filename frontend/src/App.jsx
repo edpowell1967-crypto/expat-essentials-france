@@ -79,12 +79,29 @@ function App() {
   }, [retryCount])
 
   const normalizedSearch = search.trim().toLowerCase()
-  const visibleProducts = products.filter((product) => {
+  const uniqueProducts = Array.from(
+    new Map(products.map((product) => [product.id, product])).values(),
+  )
+  const visibleProducts = uniqueProducts.filter((product) => {
     const matchesCategory =
       selectedCategory === 'All' || product.category === selectedCategory
+    const productAlternatives = alternatives.filter(
+      (alternative) => alternative.productId === product.id,
+    )
+    const searchableText = [
+      product.americanProduct,
+      product.category,
+      product.description,
+      ...productAlternatives.flatMap((alternative) => [
+        alternative.frenchName,
+        alternative.notes,
+      ]),
+    ]
+      .filter((value) => typeof value === 'string')
+      .join(' ')
+      .toLowerCase()
     const matchesSearch =
-      !normalizedSearch ||
-      product.americanProduct.toLowerCase().includes(normalizedSearch)
+      !normalizedSearch || searchableText.includes(normalizedSearch)
 
     return matchesCategory && matchesSearch
   })
