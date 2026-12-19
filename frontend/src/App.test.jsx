@@ -70,6 +70,15 @@ function silenceLoadErrors() {
   vi.spyOn(console, 'error').mockImplementation(() => {})
 }
 
+function fillSuggestionForm() {
+  fireEvent.change(screen.getByLabelText(/American product name/), {
+    target: { value: 'Ranch dressing' },
+  })
+  fireEvent.change(screen.getByLabelText(/Product category/), {
+    target: { value: 'Food' },
+  })
+}
+
 describe('App', () => {
   beforeEach(() => {
     fetchMock = vi.fn()
@@ -452,5 +461,131 @@ describe('App', () => {
 
     expect(signals).toHaveLength(3)
     expect(signals.every((signal) => signal.aborted)).toBe(true)
+  })
+
+  it('renders the product suggestion form', async () => {
+    mockSuccessfulApi()
+    render(<App />)
+
+    expect(await screen.findByRole('heading', { name: 'Suggest a product' }))
+      .toBeInTheDocument()
+    expect(screen.getByLabelText(/American product name/)).toBeInTheDocument()
+    expect(screen.getByLabelText(/Product category/)).toBeInTheDocument()
+    expect(
+      screen.getByLabelText('Suggested French alternative'),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByLabelText('Where the alternative can be found'),
+    ).toBeInTheDocument()
+    expect(screen.getByLabelText('Additional comments')).toBeInTheDocument()
+    expect(screen.queryByLabelText('Your name')).not.toBeInTheDocument()
+    expect(screen.queryByLabelText('Email address')).not.toBeInTheDocument()
+  })
+
+  it('shows required-field validation without sending a request', async () => {
+    mockSuccessfulApi()
+    render(<App />)
+
+    await screen.findByRole('heading', { name: 'Peanut butter' })
+    fireEvent.submit(
+      screen.getByRole('form', { name: 'Suggest an American product' }),
+    )
+
+    expect(screen.getByText('Enter an American product name.')).toBeInTheDocument()
+    expect(screen.getByText('Choose a product category.')).toBeInTheDocument()
+    expect(
+      fetchMock.mock.calls.some(([url]) => url === '/api/suggestions'),
+    ).toBe(false)
+  })
+
+  it('submits a suggestion and displays a success message', async () => {
+    fetchMock.mockImplementation((url) =>
+      Promise.resolve(
+        jsonResponse(
+          url === '/api/suggestions'
+            ? { message: 'Suggestion received. Thank you!' }
+            : apiData[url],
+        ),
+      ),
+    )
+    render(<App />)
+
+    await screen.findByRole('heading', { name: 'Peanut butter' })
+    fillSuggestionForm()
+    fireEvent.submit(
+      screen.getByRole('form', { name: 'Suggest an American product' }),
+    )
+
+    expect(await screen.findByRole('status')).toHaveTextContent(
+      'Suggestion received. Thank you!',
+    )
+    const [, options] = fetchMock.mock.calls.find(
+      ([url]) => url === '/api/suggestions',
+    )
+    expect(options.method).toBe('POST')
+    expect(JSON.parse(options.body)).toMatchObject({
+      productName: 'Ranch dressing',
+      category: 'Food',
+    })
+  })
+
+  it('displays the API error when suggestion submission fails', async () => {
+    fetchMock.mockImplementation((url) =>
+      Promise.resolve(
+        jsonResponse(
+          url === '/api/suggestions'
+            ? { error: 'Unable to submit your suggestion right now.' }
+            : apiData[url],
+          url !== '/api/suggestions',
+        ),
+      ),
+    )
+    render(<App />)
+
+    await screen.findByRole('heading', { name: 'Peanut butter' })
+    fillSuggestionForm()
+    fireEvent.submit(
+      screen.getByRole('form', { name: 'Suggest an American product' }),
+    )
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Unable to submit your suggestion right now.',
+    )
+  })
+
+  it('prevents repeated submissions while a request is pending', async () => {
+    let resolveSubmission
+    fetchMock.mockImplementation((url) => {
+      if (url === '/api/suggestions') {
+        return new Promise((resolve) => {
+          resolveSubmission = resolve
+        })
+      }
+
+      return Promise.resolve(jsonResponse(apiData[url]))
+    })
+    render(<App />)
+
+    await screen.findByRole('heading', { name: 'Peanut butter' })
+    fillSuggestionForm()
+    const form = screen.getByRole('form', {
+      name: 'Suggest an American product',
+    })
+    fireEvent.submit(form)
+    fireEvent.submit(form)
+
+    expect(
+      fetchMock.mock.calls.filter(([url]) => url === '/api/suggestions'),
+    ).toHaveLength(1)
+    expect(
+      screen.getByRole('button', { name: 'Sending…' }),
+    ).toBeDisabled()
+
+    await act(async () => {
+      resolveSubmission(jsonResponse({ message: 'Suggestion received.' }))
+    })
+    expect(await screen.findByRole('status')).toHaveTextContent(
+      'Suggestion received.',
+    )
   })
 })
