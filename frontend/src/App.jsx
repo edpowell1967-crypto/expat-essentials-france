@@ -1,5 +1,21 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './App.css'
+
+const initialSuggestion = {
+  productName: '',
+  category: '',
+  frenchAlternative: '',
+  whereToFind: '',
+  comments: '',
+}
+
+const suggestionFieldLimits = {
+  productName: 150,
+  category: 100,
+  frenchAlternative: 150,
+  whereToFind: 200,
+  comments: 1000,
+}
 
 const categoryDetails = {
   Food: {
@@ -28,6 +44,11 @@ function App() {
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
   const [retryCount, setRetryCount] = useState(0)
+  const [suggestion, setSuggestion] = useState(initialSuggestion)
+  const [suggestionErrors, setSuggestionErrors] = useState({})
+  const [suggestionFeedback, setSuggestionFeedback] = useState(null)
+  const [isSubmittingSuggestion, setIsSubmittingSuggestion] = useState(false)
+  const suggestionSubmissionInProgress = useRef(false)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -106,6 +127,95 @@ function App() {
     return matchesCategory && matchesSearch
   })
 
+  const suggestionCategories =
+    categories.length > 0 ? categories : Object.keys(categoryDetails)
+
+  function updateSuggestionField(field, value) {
+    setSuggestion((currentSuggestion) => ({
+      ...currentSuggestion,
+      [field]: value,
+    }))
+    setSuggestionErrors((currentErrors) => ({
+      ...currentErrors,
+      [field]: '',
+    }))
+    setSuggestionFeedback(null)
+  }
+
+  async function submitSuggestion(event) {
+    event.preventDefault()
+
+    if (suggestionSubmissionInProgress.current) return
+
+    const errors = {}
+    if (!suggestion.productName.trim()) {
+      errors.productName = 'Enter an American product name.'
+    } else if (
+      suggestion.productName.trim().length > suggestionFieldLimits.productName
+    ) {
+      errors.productName = `Use ${suggestionFieldLimits.productName} characters or fewer.`
+    }
+
+    if (!suggestion.category.trim()) {
+      errors.category = 'Choose a product category.'
+    } else if (suggestion.category.trim().length > suggestionFieldLimits.category) {
+      errors.category = `Use ${suggestionFieldLimits.category} characters or fewer.`
+    }
+
+    const optionalFields = [
+      ['frenchAlternative', 'Suggested French alternative'],
+      ['whereToFind', 'Where to find the alternative'],
+      ['comments', 'Additional comments'],
+    ]
+    optionalFields.forEach(([field, label]) => {
+      if (suggestion[field].trim().length > suggestionFieldLimits[field]) {
+        errors[field] = `${label} must be ${suggestionFieldLimits[field]} characters or fewer.`
+      }
+    })
+
+    setSuggestionErrors(errors)
+    setSuggestionFeedback(null)
+    if (Object.keys(errors).length > 0) return
+
+    suggestionSubmissionInProgress.current = true
+    setIsSubmittingSuggestion(true)
+
+    try {
+      const response = await fetch('/api/suggestions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(suggestion),
+      })
+      const data = await response.json()
+
+      if (!response.ok) {
+        setSuggestionFeedback({
+          type: 'error',
+          message:
+            typeof data.error === 'string'
+              ? data.error
+              : 'We couldn’t submit your suggestion. Please try again.',
+        })
+        return
+      }
+
+      setSuggestion(initialSuggestion)
+      setSuggestionErrors({})
+      setSuggestionFeedback({
+        type: 'success',
+        message: data.message || 'Thanks for sharing your suggestion!',
+      })
+    } catch {
+      setSuggestionFeedback({
+        type: 'error',
+        message: 'We couldn’t submit your suggestion. Please try again.',
+      })
+    } finally {
+      suggestionSubmissionInProgress.current = false
+      setIsSubmittingSuggestion(false)
+    }
+  }
+
   function chooseCategory(category) {
     setSelectedCategory(category)
     document.getElementById('alternatives')?.scrollIntoView({
@@ -127,6 +237,7 @@ function App() {
         </a>
         <nav className="header-nav" aria-label="Main navigation">
           <a href="#categories">Browse categories</a>
+          <a href="#suggestions">Suggest a product</a>
           <a className="nav-cta" href="#alternatives">Find your French swap <span aria-hidden="true">↗</span></a>
         </nav>
       </header>
@@ -327,6 +438,181 @@ function App() {
           <span className="note-sparkle" aria-hidden="true">✳</span>
           <p><strong>Settling in takes time.</strong> Consider this your friendly cheat sheet for the everyday stuff.</p>
           <span className="note-heart" aria-hidden="true">♥</span>
+        </section>
+
+        <section className="suggestions-section" id="suggestions">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">HELP GROW THE GUIDE</span>
+              <h2>Suggest a product</h2>
+              <p>Tell us which American favorite you would like to find in France.</p>
+            </div>
+          </div>
+          <form
+            className="suggestion-form"
+            aria-label="Suggest an American product"
+            noValidate
+            onSubmit={submitSuggestion}
+          >
+            <div className="suggestion-form-grid">
+              <label className="suggestion-field" htmlFor="suggestion-product">
+                <span className="suggestion-field-label">
+                  American product name <span aria-hidden="true">*</span>
+                </span>
+                <input
+                  id="suggestion-product"
+                  name="productName"
+                  type="text"
+                  required
+                  maxLength={suggestionFieldLimits.productName}
+                  value={suggestion.productName}
+                  aria-invalid={Boolean(suggestionErrors.productName)}
+                  aria-describedby={
+                    suggestionErrors.productName
+                      ? 'suggestion-product-error'
+                      : undefined
+                  }
+                  onChange={(event) =>
+                    updateSuggestionField('productName', event.target.value)
+                  }
+                />
+                {suggestionErrors.productName && (
+                  <small id="suggestion-product-error" className="suggestion-field-error">
+                    {suggestionErrors.productName}
+                  </small>
+                )}
+              </label>
+
+              <label className="suggestion-field" htmlFor="suggestion-category">
+                <span className="suggestion-field-label">
+                  Product category <span aria-hidden="true">*</span>
+                </span>
+                <select
+                  id="suggestion-category"
+                  name="category"
+                  required
+                  value={suggestion.category}
+                  aria-invalid={Boolean(suggestionErrors.category)}
+                  aria-describedby={
+                    suggestionErrors.category
+                      ? 'suggestion-category-error'
+                      : undefined
+                  }
+                  onChange={(event) =>
+                    updateSuggestionField('category', event.target.value)
+                  }
+                >
+                  <option value="">Choose a category</option>
+                  {suggestionCategories.map((category) => (
+                    <option key={category} value={category}>
+                      {category}
+                    </option>
+                  ))}
+                </select>
+                {suggestionErrors.category && (
+                  <small id="suggestion-category-error" className="suggestion-field-error">
+                    {suggestionErrors.category}
+                  </small>
+                )}
+              </label>
+
+              <label className="suggestion-field" htmlFor="suggestion-alternative">
+                Suggested French alternative
+                <input
+                  id="suggestion-alternative"
+                  name="frenchAlternative"
+                  type="text"
+                  maxLength={suggestionFieldLimits.frenchAlternative}
+                  value={suggestion.frenchAlternative}
+                  aria-invalid={Boolean(suggestionErrors.frenchAlternative)}
+                  aria-describedby={
+                    suggestionErrors.frenchAlternative
+                      ? 'suggestion-alternative-error'
+                      : undefined
+                  }
+                  onChange={(event) =>
+                    updateSuggestionField(
+                      'frenchAlternative',
+                      event.target.value,
+                    )
+                  }
+                />
+                {suggestionErrors.frenchAlternative && (
+                  <small id="suggestion-alternative-error" className="suggestion-field-error">
+                    {suggestionErrors.frenchAlternative}
+                  </small>
+                )}
+              </label>
+
+              <label className="suggestion-field" htmlFor="suggestion-location">
+                Where the alternative can be found
+                <input
+                  id="suggestion-location"
+                  name="whereToFind"
+                  type="text"
+                  maxLength={suggestionFieldLimits.whereToFind}
+                  value={suggestion.whereToFind}
+                  aria-invalid={Boolean(suggestionErrors.whereToFind)}
+                  aria-describedby={
+                    suggestionErrors.whereToFind
+                      ? 'suggestion-location-error'
+                      : undefined
+                  }
+                  onChange={(event) =>
+                    updateSuggestionField('whereToFind', event.target.value)
+                  }
+                />
+                {suggestionErrors.whereToFind && (
+                  <small id="suggestion-location-error" className="suggestion-field-error">
+                    {suggestionErrors.whereToFind}
+                  </small>
+                )}
+              </label>
+
+              <label className="suggestion-field suggestion-field-full" htmlFor="suggestion-comments">
+                Additional comments
+                <textarea
+                  id="suggestion-comments"
+                  name="comments"
+                  maxLength={suggestionFieldLimits.comments}
+                  rows="4"
+                  value={suggestion.comments}
+                  aria-invalid={Boolean(suggestionErrors.comments)}
+                  aria-describedby={
+                    suggestionErrors.comments ? 'suggestion-comments-error' : undefined
+                  }
+                  onChange={(event) =>
+                    updateSuggestionField('comments', event.target.value)
+                  }
+                />
+                {suggestionErrors.comments && (
+                  <small id="suggestion-comments-error" className="suggestion-field-error">
+                    {suggestionErrors.comments}
+                  </small>
+                )}
+              </label>
+            </div>
+
+            <div className="suggestion-form-footer">
+              <p>
+                No name or email is needed. Please don’t include personal
+                contact details in your comments.
+              </p>
+              <button
+                className="suggestion-submit"
+                type="submit"
+                disabled={isSubmittingSuggestion}
+              >
+                {isSubmittingSuggestion ? 'Sending…' : 'Send suggestion'}
+                {!isSubmittingSuggestion && <span aria-hidden="true">→</span>}
+              </button>
+            </div>
+            {suggestionFeedback && (
+              <p className={`suggestion-feedback is-${suggestionFeedback.type}`} role={suggestionFeedback.type === 'error' ? 'alert' : 'status'}>
+                {suggestionFeedback.message}
+              </p>
+            )}
+          </form>
         </section>
       </main>
 
