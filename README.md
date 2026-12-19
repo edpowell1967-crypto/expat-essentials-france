@@ -142,7 +142,7 @@ Open the Docker Compose frontend at <http://localhost:8080>. To stop the contain
 docker compose down
 ```
 
-The named database volume is external, so `docker compose down` does not remove it. The frontend image builds the React app and then serves the built files with Nginx. The backend image runs the Express server on Node.js.
+The named database volume is external, so `docker compose down` does not remove it. Docker Compose runs PostgreSQL 16 and seeds the local catalog from `database/init.sql`. The frontend image builds the React app and then serves the built files with Nginx. The backend image runs the Express server on Node.js.
 
 ## 7. Google Cloud Deployment
 
@@ -165,7 +165,7 @@ Invoke-RestMethod -Uri "https://expat-essentials-frontend-184092474603.europe-we
 Invoke-RestMethod -Uri "https://expat-essentials-frontend-184092474603.europe-west9.run.app/api/products" -Method Get
 ```
 
-The health routes check that Express is responding. The readiness route checks the database connection, and the frontend-proxied products route exercises the product query path. Production checks are point-in-time results, not an uptime guarantee.
+The health routes check that Express is responding. The readiness route checks the database connection, and the frontend-proxied products route exercises the product query path. In the December 18, 2026 production check, backend and frontend-proxied `/api/health` returned HTTP 200, and the frontend-proxied `/api/products` returned five records. These checks are point-in-time results, not an uptime guarantee.
 
 ## 8. Automated Testing
 
