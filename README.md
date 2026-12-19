@@ -1,126 +1,123 @@
 # Expat Essentials France
 
-A web application for Americans living in France to find familiar U.S. products, understand French equivalents, and browse practical shopping recommendations.
+## 1. Project Overview
 
-## Live application and project links
+Expat Essentials France is a web application that helps Americans living in France find familiar American products and French alternatives. It is a small, searchable guide for everyday shopping.
 
-- **Frontend:** https://expat-essentials-frontend-184092474603.europe-west9.run.app
-- **Backend health:** https://expat-essentials-backend-184092474603.europe-west9.run.app/api/health
-- **Products through frontend proxy:** https://expat-essentials-frontend-184092474603.europe-west9.run.app/api/products
-- **Source code:** https://github.com/edpowell1967-crypto/expat-essentials-france
-- **GitHub Actions:** https://github.com/edpowell1967-crypto/expat-essentials-france/actions
-- **Deployment pull request:** https://github.com/edpowell1967-crypto/expat-essentials-france/pull/12 (merged)
-- **Jira board:** [[INSERT VERIFIED JIRA PROJECT OR BOARD URL](https://edpowell1967.atlassian.net/jira/software/c/projects/EEFM/boards/5/backlog?epics=visible&issueParent=10115%2C10116&atlOrigin=eyJpIjoiZmEyODk1MTdjY2U4NDI1NzliYzgwNzZjYWZlMjk2YzYiLCJwIjoiaiJ9)]
-- **Confluence project overview:** [[INSERT VERIFIED CONFLUENCE URL](https://edpowell1967.atlassian.net/wiki/x/YoAC)]
+I chose this project because I know how unfamiliar shopping can feel after moving to another country. Product names, ingredients, and everyday household items are not always easy to recognize. I wanted to build a simple place where someone can look up a familiar product and see a French option.
 
-> Verify that the Jira and Confluence links are accessible to the instructor. Invitations alone do not establish public viewing access.
+The deployed catalog currently includes peanut butter, ranch dressing, baking soda, paper towels, and cotton swabs across Food, Household, and Personal Care.
 
-## Project purpose and MVP
+## 2. Features
 
-People moving from the United States to France may not recognize local product names or know which French items can substitute for products they used at home. Expat Essentials France provides a searchable, approachable reference.
+The current application includes:
 
-The current MVP supports:
+- American product names and descriptions.
+- French alternatives with short notes.
+- Product categories and category filtering.
+- Search by American product name.
+- A message and reset action when a search has no matches.
+- Loading, API error, and empty-catalog states.
+- A retry button after an API request fails.
+- A responsive layout that was checked at 320px and 390px widths.
 
-- Browsing American products, descriptions, and categories.
-- Finding suggested French alternatives and practical notes.
-- Viewing the catalog through a React frontend backed by an Express API.
-- Accessing the deployed application in Google Cloud.
+The first React homepage commit already contained a sample catalog, search, and category filtering. The project history then shows the React-to-API connection, PostgreSQL, Docker, and the first GitHub Actions workflow being added on December 9–10, 2026. Later commits added frontend retry behavior and automated tests, the PostgreSQL readiness endpoint and deployment check, and rollback traffic verification. The retry feature and most recent tests were added in December 2026.
 
-### Verified sample catalog
+The early MVP planning document proposed user registration and login, product details, Amazon affiliate links, and MongoDB. Those are not part of the current application. The delivered database is PostgreSQL, and the current application is a read-only product guide rather than an account or review system. Git commit dates show the order of work, but do not prove which Jira sprint each feature belonged to.
 
-| American product | French alternative | Category |
-| --- | --- | --- |
-| Peanut butter | Beurre de cacahuètes | Food |
-| Ranch dressing | Sauce salade au yaourt | Food |
-| Baking soda | Bicarbonate de soude | Household |
-| Paper towels | Essuie-tout | Household |
-| Cotton swabs | Coton-tiges | Personal Care |
+## 3. Technology Stack
 
-On the deployed frontend's `/api/products` endpoint, all five sample products were returned successfully. The sample catalog covers three categories. The API response alone does not independently establish the database source of each record.
-
-## Technology stack
-
-| Layer | Technology |
+| Technology | How I use it |
 | --- | --- |
-| Frontend | React, Vite |
-| Web serving and API proxy | Nginx |
-| Backend | Node.js, Express |
-| Data | PostgreSQL; Google Cloud SQL integration configured |
-| Local containers | Docker, Docker Compose |
-| Container registry | Google Artifact Registry |
-| Cloud hosting | Google Cloud Run (`europe-west9`) |
-| Automation | GitHub Actions |
-| Cloud authentication | Workload Identity Federation |
-| Development assistance | Microsoft Copilot |
+| React | Builds the product browsing interface and updates it when someone searches or filters. |
+| Vite | Runs the frontend during development and creates the production build. |
+| Node.js | Runs the Express backend and JavaScript tooling. |
+| Express | Provides the product, category, alternative, health, and readiness API routes. |
+| PostgreSQL | Stores structured product, category, and French alternative data. |
+| Docker | Packages the frontend and backend and provides a repeatable local setup. |
+| Nginx | Serves the built frontend and forwards `/api/` requests to the backend. |
+| Google Cloud Run | Runs the deployed frontend and backend containers. |
+| Google Cloud SQL | Hosts the production PostgreSQL database. |
+| Google Artifact Registry | Stores the container images used for deployment. |
+| GitHub | Stores the project source, branches, commits, and pull requests. |
+| GitHub Actions | Runs checks and deploys the application after qualifying changes to `main`. |
+| Jira | Intended for organizing project work into stories, tasks, and sprints. |
+| Confluence | Intended for project notes and supporting documentation. |
+| GitHub Copilot | Assisted me with code review, tests, troubleshooting, and deployment workflow changes in Visual Studio Code. |
 
-### High-level architecture
+## 4. Application Architecture
 
-1. A browser requests the React application from the **frontend Cloud Run service**.
-2. Nginx serves the frontend and proxies requests under `/api/` to the **backend Cloud Run service**.
-3. Express handles health and product API requests and is configured for PostgreSQL access.
-4. Google Artifact Registry stores container images used by Cloud Run.
-5. GitHub Actions builds, checks, and deploys images after updates to `main`.
+The request path is:
 
-## Production deployment
+1. A user opens the application in a browser.
+2. Nginx serves the React files built by Vite.
+3. When the browser requests `/api/products`, `/api/categories`, or `/api/alternatives`, Nginx forwards the request to Express.
+4. Express uses the PostgreSQL connection pool to read the requested data.
+5. Express returns JSON, and React displays the results.
 
-**Google Cloud project:** `expat-essentials-france`  
-**Region:** `europe-west9`  
-**Services:** `expat-essentials-frontend`, `expat-essentials-backend`
+For local Docker Compose use, Nginx sends API requests to the Compose service named `backend`. The Cloud Run Nginx configuration sends them to the deployed backend service. Cloud Run runs the frontend and backend as separate services. Google Cloud SQL provides the production PostgreSQL database. Database connection values are supplied through runtime environment configuration rather than written into application source code.
 
-### Latest verified production revisions
+## 5. Local Development
 
-| Service | Ready revision | Traffic |
-| --- | --- | --- |
-| Backend | `expat-essentials-backend-00003-sr5` | 100% |
-| Frontend | `expat-essentials-frontend-00005-7cj` | 100% |
+### Requirements
 
-The Cloud Run service listing identified `github-actions-deployer@expat-essentials-france.iam.gserviceaccount.com` as the deployer for both services, with deployment timestamps of **December 18, 2026, 10:03:39 UTC** (backend) and **10:03:49 UTC** (frontend). Revision identifiers are a verified snapshot and will change with future deployments.
+- Git
+- Node.js 22 and npm
+- Docker Desktop with Docker Compose
 
-### Production API checks
+The local database runs in Docker, so a separate PostgreSQL installation is not needed.
 
-Run in Windows PowerShell:
+### Get the source and configure the database
+
+In PowerShell, clone the repository and move into it:
 
 ```powershell
-Invoke-RestMethod -Uri "https://expat-essentials-backend-184092474603.europe-west9.run.app/api/health" -Method Get
-Invoke-RestMethod -Uri "https://expat-essentials-frontend-184092474603.europe-west9.run.app/api/health" -Method Get
-Invoke-RestMethod -Uri "https://expat-essentials-frontend-184092474603.europe-west9.run.app/api/products" -Method Get
+git clone https://github.com/edpowell1967-crypto/expat-essentials-france.git
+Set-Location expat-essentials-france
 ```
 
-The two health endpoints previously returned `Expat Essentials France backend is running.` The products endpoint returned the five catalog entries above.
+Create a local environment file from the example. Open `.env` and set a local-only password before starting the database. Do not commit `.env`.
 
-## CI/CD with GitHub Actions
+```powershell
+Copy-Item .env.example .env
+```
 
-Workflow: `.github/workflows/ci.yml`
+The Compose file uses an external named volume. Create it once, then start the database service:
 
-### Continuous integration
+```powershell
+docker volume create expat-essentials-france_postgres_data
+docker compose up -d db
+```
 
-On pull requests and pushes to `main`, the `checks` job:
+### Install and start the backend
 
-1. Checks out the repository and sets up Node.js 22.
-2. Installs frontend dependencies, runs lint, and builds the React frontend.
-3. Installs backend dependencies, runs unit tests, and checks JavaScript syntax.
-4. Builds frontend and backend Docker images.
+Open a terminal at the repository root and run:
 
-### Continuous deployment
+```powershell
+Set-Location backend
+npm ci
+npm start
+```
 
-On a push to `main`, the `deploy` job runs **only after `checks` succeeds**. It:
+The backend reads `../.env` and listens on port `3001`.
 
-1. Authenticates to Google Cloud using GitHub OIDC and Workload Identity Federation, without a stored long-lived service account key.
-2. Builds and pushes both container images to Artifact Registry, tagged with the Git commit SHA.
-3. Captures the previously serving backend and frontend revisions.
-4. Deploys both Cloud Run services.
-5. Checks the backend `/api/health` endpoint and the frontend's proxied `/api/health` endpoint with retries.
-6. Attempts to restore the prior revisions if a deployment or health-check step fails.
+### Install and start the frontend
 
-Deployment concurrency is configured to avoid overlapping production deployment jobs. **Both CI and deployment jobs were reported green following the merge of Pull Request #12.** The Cloud Run service listing also confirmed the GitHub Actions deployer identity.
+Open a second terminal at the repository root and run:
 
-### Rollback limitation
+```powershell
+Set-Location frontend
+npm ci
+npm run dev
+```
 
-Automatic rollback logic is **configured but has not been failure-tested**. It is a basic traffic-restoration mechanism, not a zero-downtime staged rollout. If rollback is triggered, confirm both service revisions and repeat the API health checks. A failure-injection or controlled rollback test remains future validation work.
+Open the local frontend at <http://localhost:5173>. Vite forwards its `/api/` requests to the backend on port `3001`.
 
-## Run locally
+## 6. Docker Containerization
 
-Prerequisites: Docker Desktop and the required local environment configuration. From the repository root:
+There is **no root-level `Dockerfile`**. The project has separate Dockerfiles at `frontend/Dockerfile` and `backend/Dockerfile`; `docker-compose.yml` builds and connects these services with PostgreSQL.
+
+After creating `.env` and the external database volume as described above, start the full application from the repository root:
 
 ```powershell
 docker compose config
@@ -128,42 +125,110 @@ docker compose up --build -d
 docker compose ps
 ```
 
-Use the ports specified in `docker-compose.yml` for the local frontend and API. To stop the stack:
+Open the Docker Compose frontend at <http://localhost:8080>. To stop the containers:
 
 ```powershell
 docker compose down
 ```
 
-Do not commit `.env` files, passwords, service account keys, or other secrets.
+The named database volume is external, so `docker compose down` does not remove it. The frontend image builds the React app and then serves the built files with Nginx. The backend image runs the Express server on Node.js.
 
-## Agile planning and assignment evidence
+## 7. Google Cloud Deployment
 
-The project has been organized using Jira and Confluence. The planning records should include epics, user stories, acceptance criteria, sprint work, and a future backlog. Keep those records aligned with the features actually implemented.
+The application is deployed as separate frontend and backend services on Google Cloud Run. The images are stored in Google Artifact Registry, and the production PostgreSQL database is hosted by Google Cloud SQL. The deployed frontend is available at the link in the submission section below.
 
-Suggested submission evidence:
+The backend reads database settings from environment variables. Production connection settings and secret values belong in the cloud runtime configuration; they are not included in this README. The production `/api/ready` endpoint has returned `{"status":"ready","database":"connected"}`, which confirms that the deployed backend could query its configured database at the time it was checked.
 
-- GitHub Actions run showing green **checks** and **deploy** jobs on `main`.
-- Cloud Run service listing showing both services and the GitHub Actions deployer.
-- Cloud Run revision/traffic output showing 100% traffic to the latest ready revisions.
-- Successful `/api/health` responses from backend and frontend proxy.
-- `/api/products` output showing five products and French alternatives.
-- Screenshot of the live frontend.
-- Jira sprint board and Confluence overview links, after access verification.
+## 8. Automated Testing
 
-## Current status and future backlog
+The frontend uses Vitest and React Testing Library. Its 13 tests cover loading the API data, displaying alternatives, empty product results, category filtering, product search and reset, HTTP and network errors, invalid product data, retry success and failure, and cancelling requests when the app unmounts. Frontend API requests are mocked, so these tests do not need a running backend or database.
 
-**Completed and verified:** Public frontend/backend deployments, sample product API, automated checks, automatic deployment after merge, and production health checks.
+The backend uses Node's built-in test runner. Its 7 tests cover the health and readiness endpoints, successful and failed readiness queries, product/category/alternative routes, and a product database error. Database queries are mocked in these tests.
 
-**Configured but not independently validated:** Failure-triggered rollback behavior; complete end-to-end database provenance from the API output alone.
+I last ran both test suites while preparing this README:
 
-**Potential next improvements:**
+```powershell
+Set-Location frontend
+npm test
+npm run lint
+npm run build
+```
 
-- Test rollback safely and document recovery results.
-- Add deeper database and API integration checks.
-- Verify instructor access to Jira and Confluence.
-- Consider community product suggestions, moderation, reviews, and optional user accounts in later releases.
-- Review operational costs, monitoring, and database backup arrangements.
+```powershell
+Set-Location backend
+npm test
+```
 
-## AI usage
+The latest results were 13 frontend tests passing and 7 backend tests passing. Frontend linting and the production build also passed.
 
-GitHub Copilot, Gemini AI, Microsoft CoPilot were used to support planning, coding guidance, troubleshooting, documentation, and test development. Generated suggestions were reviewed and tested before use. No end-user AI feature is claimed as part of this MVP.
+## 9. CI/CD Pipeline
+
+The workflow is [`.github/workflows/ci.yml`](.github/workflows/ci.yml). It runs for pull requests targeting `main` and pushes to `main`.
+
+The `checks` job installs dependencies, lints the frontend, runs the frontend and backend tests, builds the frontend, checks backend JavaScript syntax, and builds both Docker images. The `deploy` job depends on successful completion of `checks` and only runs for a push to `main`.
+
+For deployment, GitHub Actions authenticates to Google Cloud using Workload Identity Federation instead of a stored service account key. It pushes SHA-tagged frontend and backend images to Artifact Registry and deploys them to Cloud Run. Deployment concurrency is configured so that a new deployment does not cancel one already running.
+
+After deployment, the workflow checks backend `/api/health`, backend `/api/ready` (including HTTP 200 and the expected JSON fields), and `/api/health` through the frontend Nginx proxy. Failed checks have bounded retries and trigger the rollback handler. That handler attempts to restore both previously active revisions and verifies that each receives 100% of traffic. The rollback logic was validated with mock scenarios; I have not intentionally caused a production failure to test an actual rollback.
+
+The workflow does not require `/api/products` to return a specific number of records as a deployment check.
+
+## 10. Git Workflow
+
+I used feature branches for separate changes and merged work through pull requests. The commit history shows descriptive changes for the React homepage, API integration, PostgreSQL, Docker, automated tests, readiness checks, and rollback verification. Pull requests #17 and #18 are examples of recent merged work:
+
+- [Pull request #17: frontend automated tests](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/17)
+- [Pull request #18: rollback verification](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/18)
+
+Git history confirms feature branches and merged pull requests. It does not by itself confirm reviewer approvals or map every commit to a particular Jira sprint; I need to check those records in GitHub and Jira before claiming them as evidence.
+
+## 11. Jira and Confluence
+
+The project is being described using these three assignment sprint themes:
+
+- **Sprint 1: MVP Development** — product browsing, alternatives, categories, and the first working frontend/API/database flow.
+- **Sprint 2: CI/CD Automation** — containerization, GitHub Actions checks, and the start of the cloud deployment workflow.
+- **Sprint 3: Feature Implementation and Final Testing** — retry and error handling, automated frontend/backend tests, database readiness checks, and rollback verification.
+
+The commit history supports this general development order, but the repository does not show which individual Jira issues were assigned to each sprint. The tracked project documents include a proposal, an MVP planning note, and Jira/Confluence link files. They do not provide verifiable sprint review or retrospective records, time logs, or a full export of user stories and tasks. I should confirm those in Jira and Confluence before presenting them as completed project-management evidence.
+
+- Jira project: **[ADD VERIFIED JIRA PROJECT URL]**
+- Confluence space: **[ADD VERIFIED CONFLUENCE SPACE URL]**
+
+## 12. How I Used AI During Development
+
+I used GitHub Copilot in Visual Studio Code as a development assistant. It did not build the whole project independently. I used it to review existing React code, work through API loading and error handling, and add frontend retry behavior while keeping request cancellation in place.
+
+I also used Copilot to help write frontend tests and backend readiness tests, review the Express readiness endpoint's safe error responses, inspect the GitHub Actions deployment and health-check logic, and improve rollback verification. When tests failed, I used it to help investigate the cause and adjust the test or implementation as appropriate.
+
+I reviewed the suggested changes and checked them with the relevant tests, frontend linting and production build, and GitHub Actions results. Rollback verification used mock scenarios; I did not test a rollback by causing a production deployment failure.
+
+## 13. Architecture Decisions and Lessons Learned
+
+I used React because the product list, search, and filters need to update as users interact with the page. Vite provides a quick local development server and builds the frontend for production. I used Express for a small JSON API and PostgreSQL because products, categories, and alternatives have clear relationships.
+
+Docker gives me a repeatable way to run the frontend, backend, and database together. Nginx serves the production frontend and proxies API requests. Cloud Run hosts the frontend and backend containers, while Cloud SQL hosts PostgreSQL. GitHub Actions runs tests and builds before allowing a deployment to proceed.
+
+One lesson I learned is that an Express health check alone does not prove the database is available. That is why I added a separate readiness check that runs `SELECT 1`. I also learned to mock database requests for unit tests, keep credentials out of source code, and verify that rollback actually restored traffic rather than relying only on the rollback command's exit status.
+
+## 14. Final Project Submission Links
+
+- **GitHub repository:** <https://github.com/edpowell1967-crypto/expat-essentials-france>
+- **Deployed application:** <https://expat-essentials-frontend-184092474603.europe-west9.run.app>
+- **Jira project:** [ADD VERIFIED JIRA PROJECT URL]
+- **Confluence space:** [ADD VERIFIED CONFLUENCE SPACE URL]
+
+## Final Project Requirements and How They Were Met
+
+| Requirement | Points | How I Met the Requirement | Evidence | Status |
+| --- | ---: | --- | --- | --- |
+| Application | 50 | The deployed app provides the product guide, search, category filtering, French alternatives, empty and error states, and retry. The responsive layout and retry/error states are enhancements beyond the original catalogue. Product database access uses environment variables rather than credentials in source. The instructor should still assess whether the UI is professional and the code meets the course's clean-code standard. | [`frontend/src/App.jsx`](frontend/src/App.jsx), [`frontend/src/App.css`](frontend/src/App.css), [`backend/server.js`](backend/server.js), [`backend/db.js`](backend/db.js), [`frontend/src/App.test.jsx`](frontend/src/App.test.jsx) | Needs verification |
+| CI/CD | 30 | GitHub Actions runs tests for pushes and pull requests to `main`; deployment waits for the checks job and runs on pushes to `main`. The workflow includes health/readiness checks and failure handling. Rollback verification was exercised with mock scenarios, not a production failure. | [`.github/workflows/ci.yml`](.github/workflows/ci.yml), [PR #17](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/17), [PR #18](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/18) | Complete |
+| Containerization | 20 | The frontend and backend have Dockerfiles and Compose builds the three-service local stack. Environment variables are configured with `.env` and `.env.example`, and Docker instructions are included above. There is no root-level Dockerfile. Cross-platform operation has not been separately tested. | [`frontend/Dockerfile`](frontend/Dockerfile), [`backend/Dockerfile`](backend/Dockerfile), [`docker-compose.yml`](docker-compose.yml), [`.env.example`](.env.example) | Not yet complete |
+| Cloud Deployment | 25 | The public Cloud Run frontend and production API have been verified, including database readiness and product responses. Production service settings are managed in Google Cloud. Long-term availability or uptime has not been established by the repository evidence. | [Live application](https://expat-essentials-frontend-184092474603.europe-west9.run.app), [workflow](.github/workflows/ci.yml), `/api/health`, `/api/ready` | Needs verification |
+| Git Workflow | 25 | The commit history shows feature branches, descriptive commits, and merged pull requests. The repository does not prove reviewer approvals or which commits belonged to each Jira sprint. | [PR #17](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/17), [PR #18](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/18), Git history | Needs verification |
+| Project Management | 25 | The assignment uses three sprint themes, but the repository does not verify Jira stories/tasks, sprint reviews, retrospectives, or time tracking. The Confluence project page requires sign-in when checked, so its contents and instructor access need confirmation. | [`docs/Project-Proposal.md`](docs/Project-Proposal.md), [`docs/JIRA_URL.md`](docs/JIRA_URL.md), [`docs/confluence_link.md`](docs/confluence_link.md) | Needs verification |
+| Documentation | 25 | This README includes setup, stack, architecture, testing, and specific AI-use examples. The repository does not identify any AI-generated code comments, so that assignment requirement is not met or evidenced here. | [`README.md`](README.md), [`docs/Project-Proposal.md`](docs/Project-Proposal.md), source files | Not yet complete |
+| **Total** | **200** |  |  |  |
+
+**Items to address before submission:** decide whether to add a root-level Dockerfile if the rubric strictly requires one; verify cross-platform behavior; confirm Jira sprint and time-tracking evidence and Confluence access; check whether GitHub has review approvals to cite; and resolve the rubric's AI-generated code-comments requirement. I have not claimed these requirements as complete without evidence.
