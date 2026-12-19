@@ -131,6 +131,9 @@ There is **no root-level `Dockerfile`**. The project has separate Dockerfiles at
 After creating `.env` and the external database volume as described above, start the full application from the repository root:
 
 ```powershell
+Copy-Item .env.example .env
+# Edit .env and replace the placeholder password with a local password.
+docker volume create expat-essentials-france_postgres_data
 docker compose config
 docker compose up --build -d
 docker compose ps
