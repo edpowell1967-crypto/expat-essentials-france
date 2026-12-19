@@ -15,11 +15,14 @@ The current application includes:
 - American product names and descriptions.
 - French alternatives with short notes.
 - Product categories and category filtering.
-- Search by American product name.
+- Search by American product name, French alternative, category, product description, and alternative notes.
+- Case-insensitive search with leading and trailing whitespace ignored.
 - A message and reset action when a search has no matches.
 - Loading, API error, and empty-catalog states.
 - A retry button after an API request fails.
 - A responsive layout that was checked at 320px and 390px widths.
+- An anonymous Product Suggestions form with required product/category fields, optional French alternative/location/comments, server-side validation, success/error feedback, and a pending database status.
+- No public API route for reading submitted suggestions.
 
 ### Verified sample catalog
 
@@ -31,9 +34,9 @@ The current application includes:
 | Paper towels | Essuie-tout | Household |
 | Cotton swabs | Coton-tiges | Personal Care |
 
-The first React homepage commit already contained a sample catalog, search, and category filtering. The project history then shows the React-to-API connection, PostgreSQL, Docker, and the first GitHub Actions workflow being added on December 9–10, 2026. Later commits added frontend retry behavior and automated tests, the PostgreSQL readiness endpoint and deployment check, and rollback traffic verification. The retry feature and most recent tests were added in December 2026.
+The first React homepage commit already contained a sample catalog, search, and category filtering. The project history then shows the React-to-API connection, PostgreSQL, Docker, and the first GitHub Actions workflow being added on December 9–10, 2026. Later changes added frontend retry behavior and automated tests, PostgreSQL readiness and deployment checks, rollback traffic verification, expanded search, and Product Suggestions. See [PR #21](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/21), [PR #22](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/22), [PR #23](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/23), and [PR #24](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/24).
 
-The early MVP planning document proposed user registration and login, product details, Amazon affiliate links, and MongoDB. Those are not part of the current application. The delivered database is PostgreSQL, and the current application is a read-only product guide rather than an account or review system. Git commit dates show the order of work, but do not prove which Jira sprint each feature belonged to.
+The early MVP planning document proposed user registration and login, product details, Amazon affiliate links, and MongoDB. Those are not part of the current application. The delivered database is PostgreSQL. The product catalog is publicly readable, while suggestions can be submitted but are not publicly listed. Git commit dates show the order of work, but Jira epic and issue records are used below for sprint assignment.
 
 ## 3. Technology Stack
 
@@ -42,8 +45,8 @@ The early MVP planning document proposed user registration and login, product de
 | React | Builds the product browsing interface and updates it when someone searches or filters. |
 | Vite | Runs the frontend during development and creates the production build. |
 | Node.js | Runs the Express backend and JavaScript tooling. |
-| Express | Provides the product, category, alternative, health, and readiness API routes. |
-| PostgreSQL | Stores structured product, category, and French alternative data. |
+| Express | Provides product, category, alternative, suggestion-submission, health, and readiness API routes. |
+| PostgreSQL | Stores structured product, category, French alternative, and pending suggestion data. |
 | Docker | Packages the frontend and backend and provides a repeatable local setup. |
 | Nginx | Serves the built frontend and forwards `/api/` requests to the backend. |
 | Google Cloud Run | Runs the deployed frontend and backend containers. |
@@ -52,8 +55,8 @@ The early MVP planning document proposed user registration and login, product de
 | GitHub | Stores the project source, branches, commits, and pull requests. |
 | GitHub Actions | Runs checks and deploys the application after qualifying changes to `main`. |
 | Workload Identity Federation | Lets GitHub Actions authenticate to Google Cloud without a stored service-account key. |
-| Jira | Intended for organizing project work into stories, tasks, and sprints. |
-| Confluence | Intended for project notes and supporting documentation. |
+| Jira | Tracks project epics and tasks, including the three completed sprint epics summarized below. |
+| Confluence | Holds project planning notes and learning reflections used as supporting evidence. |
 | GitHub Copilot | Assisted me with code review, tests, troubleshooting, and deployment workflow changes in Visual Studio Code. |
 
 ## 4. Application Architecture
@@ -65,6 +68,8 @@ The request path is:
 3. When the browser requests `/api/products`, `/api/categories`, or `/api/alternatives`, Nginx forwards the request to Express.
 4. Express uses the PostgreSQL connection pool to read the requested data.
 5. Express returns JSON, and React displays the results.
+
+Visitors can also submit product suggestions through `POST /api/suggestions`. Express validates the request and inserts it with a parameterized query; the database assigns the `pending` status. There is no public GET endpoint for submitted suggestions.
 
 For local Docker Compose use, Nginx sends API requests to the Compose service named `backend`. The Cloud Run Nginx configuration sends them to the deployed backend service. Cloud Run runs the frontend and backend as separate services. Google Cloud SQL provides the production PostgreSQL database. Database connection values are supplied through runtime environment configuration rather than written into application source code.
 
@@ -126,7 +131,7 @@ Open the local frontend at <http://localhost:5173>. Vite forwards its `/api/` re
 
 ## 6. Docker Containerization
 
-There is **no root-level `Dockerfile`**. The project has separate Dockerfiles at `frontend/Dockerfile` and `backend/Dockerfile`; `docker-compose.yml` builds and connects these services with PostgreSQL.
+The repository includes a root-level multi-stage `Dockerfile` for building the React frontend with Node.js and serving it with Nginx, as well as dedicated Dockerfiles at `frontend/Dockerfile` and `backend/Dockerfile`. The root image is a standalone frontend container; use Docker Compose for the complete frontend, backend, and PostgreSQL application.
 
 After creating `.env` and the external database volume as described above, start the full application from the repository root:
 
@@ -147,6 +152,15 @@ docker compose down
 
 The named database volume is external, so `docker compose down` does not remove it. Docker Compose runs PostgreSQL 16 and seeds the local catalog from `database/init.sql`. The frontend image builds the React app and then serves the built files with Nginx. The backend image runs the Express server on Node.js.
 
+To build and run the standalone root frontend image for a local demonstration:
+
+```powershell
+docker build -t expat-essentials-frontend-root .
+docker run --rm -p 8081:80 expat-essentials-frontend-root
+```
+
+The standalone image serves the frontend on <http://localhost:8081>; use Docker Compose when the frontend needs the local API and database services.
+
 ## 7. Google Cloud Deployment
 
 The application is deployed as separate frontend and backend services on Google Cloud Run. The images are stored in Google Artifact Registry, and the production PostgreSQL database is hosted by Google Cloud SQL.
@@ -155,7 +169,7 @@ The application is deployed as separate frontend and backend services on Google 
 - **Region:** `europe-west9`
 - **Cloud Run services:** `expat-essentials-frontend`, `expat-essentials-backend`
 
-The latest visible `main` workflow run recorded in the target branch README deployed successfully on December 18, 2026, at 10:31 UTC (commit `5f6c037`). Revision identifiers can change with later deployments. The backend reads database settings from environment variables. Cloud SQL connection settings are managed in Google Cloud and are not documented in the repository; no credentials are included here. The production `/api/ready` endpoint has returned `{"status":"ready","database":"connected"}`, confirming that the backend could query its configured database at the time it was checked.
+A production deployment recorded in the earlier README evidence completed on December 18, 2026, at 10:31 UTC (commit `5f6c037`). Jira issue EEFM-27 subsequently records that Product Suggestions was tested in production, but the export does not identify a deployment run or revision. Recheck GitHub Actions and the live endpoints before submission; revision identifiers can change. The backend reads database settings from environment variables. Cloud SQL connection settings are managed in Google Cloud and are not documented in the repository; no credentials are included here. The production `/api/ready` endpoint has returned `{"status":"ready","database":"connected"}`, confirming that the backend could query its configured database at the time it was checked.
 
 ### Production API checks
 
@@ -172,9 +186,9 @@ The health routes check that Express is responding. The readiness route checks t
 
 ## 8. Automated Testing
 
-The frontend uses Vitest and React Testing Library. Its 13 tests cover loading the API data, displaying alternatives, empty product results, category filtering, product search and reset, HTTP and network errors, invalid product data, retry success and failure, and cancelling requests when the app unmounts. Frontend API requests are mocked, so these tests do not need a running backend or database.
+The frontend uses Vitest and React Testing Library. Its tests cover API loading, alternatives, category filtering, expanded search (including French alternatives, categories, descriptions, case, and whitespace), empty results and reset, API errors and retry, responsive behavior, and Product Suggestions form validation and submission. Frontend API requests are mocked, so these tests do not need a running backend or database.
 
-The backend uses Node's built-in test runner. Its 7 tests cover the health and readiness endpoints, successful and failed readiness queries, product/category/alternative routes, and a product database error. Database queries are mocked in these tests.
+The backend uses Node's built-in test runner. Its tests cover health and readiness, product/category/alternative routes, API and database errors, and Product Suggestions validation, insertion, safe failure responses, parameterized SQL handling, and the absence of a public suggestions GET route. Database interactions are mocked.
 
 I last ran both test suites while preparing this README:
 
@@ -190,7 +204,7 @@ Set-Location backend
 npm test
 ```
 
-The latest results were 13 frontend tests passing and 7 backend tests passing. Frontend linting and the production build also passed.
+I reran the merged `origin/main` version at commit `a2d6dd3` while preparing this README. The frontend suite passed **28 tests**, the backend suite passed **17 tests**, and frontend linting and the production build passed. These are local results for that commit; check the linked workflow for later runs.
 
 ## 9. CI/CD Pipeline
 
@@ -208,22 +222,39 @@ The workflow does not require `/api/products` to return a specific number of rec
 
 ## 10. Git Workflow
 
-I used feature branches for separate changes and merged work through pull requests. The commit history shows descriptive changes for the React homepage, API integration, PostgreSQL, Docker, automated tests, readiness checks, and rollback verification. Pull requests #17 and #18 are examples of recent merged work:
+I used feature branches for separate changes and merged work through pull requests. The commit history shows descriptive changes for the React homepage, API integration, PostgreSQL, Docker, automated tests, readiness checks, rollback verification, expanded search, and Product Suggestions. Examples of merged work include:
 
+- [Pull request #13: automated Cloud Run deployment](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/13)
 - [Pull request #17: frontend automated tests](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/17)
 - [Pull request #18: rollback verification](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/18)
+- [Pull request #21: expanded product search](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/21)
+- [Pull request #22: root Dockerfile](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/22)
+- [Pull request #23: Product Suggestions](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/23)
+- [Pull request #24: expanded-search reliability](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/24)
 
-Git history confirms feature branches and merged pull requests. It does not by itself confirm reviewer approvals or map every commit to a particular Jira sprint; I need to check those records in GitHub and Jira before claiming them as evidence.
+Git history confirms feature branches and merged pull requests. It does not by itself confirm reviewer approvals; check each pull request's review record before claiming approvals as evidence.
 
 ## 11. Jira and Confluence
 
-The project is being described using these three assignment sprint themes:
+The supplied Jira CSV export confirms three completed sprint epics. The supplied assignment draft uses the labels Sprint 1 MVP Development, Sprint 2 CI/CD Automation, and Sprint 3 Feature Implementation and Final Testing; these do not match the Jira epic titles. The export does not establish a one-to-one mapping between them, so this README uses the Jira epic names and parent relationships as the sprint record.
 
-- **Sprint 1: MVP Development** — product browsing, alternatives, categories, and the first working frontend/API/database flow.
-- **Sprint 2: CI/CD Automation** — containerization, GitHub Actions checks, and the start of the cloud deployment workflow.
-- **Sprint 3: Feature Implementation and Final Testing** — retry and error handling, automated frontend/backend tests, database readiness checks, and rollback verification.
+| Jira sprint / epic | Completed Jira tasks | Recorded aggregate time |
+| --- | --- | ---: |
+| Sprint 1 — Application Foundation ([EEFM-33](https://edpowell1967.atlassian.net/browse/EEFM-33), Done) | EEFM-1–8: repository, React/Vite homepage, Express API, PostgreSQL schema and seed data, initial API/database verification. | 5h |
+| Sprint 2 — Integration and Docker ([EEFM-34](https://edpowell1967.atlassian.net/browse/EEFM-34), Done) | EEFM-9–15: connect Express/PostgreSQL and React/Express, product search, alternatives/categories, frontend/backend Dockerfiles, Compose, local verification. | 3h 30m |
+| Sprint 3 — CI/CD and Cloud Deployment ([EEFM-35](https://edpowell1967.atlassian.net/browse/EEFM-35), Done) | EEFM-16–23: GitHub Actions, CI checks, Google Cloud project, Artifact Registry, Cloud Run services, cloud database documentation, and deployment README. | 5h 45m |
+| **Total recorded for the three sprint epics** | Jira `Σ Time Spent` aggregate from the supplied CSV export. This is recorded time, not a claim of total project effort. | **14h 15m** |
 
-The commit history supports this general development order, but the repository does not show which individual Jira issues were assigned to each sprint. The tracked project documents include a proposal, an MVP planning note, and Jira/Confluence link files. They do not provide verifiable sprint review or retrospective records, time logs, or a full export of user stories and tasks. Jira and Confluence links are listed in the final submission section; reviewer access should be confirmed.
+The Jira export contains issue types `Epic` and `Task`, rather than Jira issues typed as user stories. The following assignment-facing stories are therefore summaries reconstructed from Jira task descriptions and implemented behavior, not verbatim Jira story records:
+
+- **Browse the catalog:** As an American living in France, I want to browse familiar products and French alternatives. Acceptance evidence: API-loaded products/categories/alternatives, product descriptions, category filtering, and five seeded products. Jira tasks EEFM-3–8.
+- **Search the catalog:** As a visitor, I want to find products by American name, French alternative, category, description, or alternative notes. Acceptance evidence: case-insensitive trimmed search, category combination, empty-results message, and reset behavior. Jira task EEFM-11 covers initial product search; expanded search is evidenced by PRs #21 and #24.
+- **Suggest a product:** As a visitor, I want to submit an American product and optional French alternative information. Acceptance evidence: required product/category fields, optional alternative/location/comments, server-side validation, parameterized insert, pending status, success/error feedback, and no public suggestions list. [Jira issue EEFM-27](https://edpowell1967.atlassian.net/browse/EEFM-27) and [PR #23](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/23).
+- **Test and deploy safely:** As the developer, I want automated checks to gate deployment. Acceptance evidence: frontend/backend tests, lint/build checks, Docker builds, Cloud Run health/readiness checks, and rollback verification (mock scenarios). Jira tasks EEFM-16–21 and PR #18.
+
+The Jira export also records later work outside the three completed epics. EEFM-24–26 (cloud database and application integration) and EEFM-27 (Product Suggestions) are marked Done, while their parent epics EEFM-36 and EEFM-37 remain To Do in the export. EEFM-28 (administrator review), EEFM-30 (accounts), and EEFM-31 (affiliate links) are To Do. The export marks EEFM-29 (product reviews and ratings) Done, but no review/rating implementation was found in the current `main` code; that Jira status needs reconciliation before describing reviews or ratings as delivered. EEFM-32 is labelled Sprint 3 but parented to Sprint 1 epic EEFM-33, so it is not included in the sprint task summaries above.
+
+The December 9 Confluence planning notes contain learning reflections about the application stack and Git, API/Docker troubleshooting, and an Nginx/Cloud Run deployment problem. The Jira export does not contain formal sprint review minutes, meeting dates, attendee/demo records, feedback, or retrospective action owners. Treat the Confluence reflections as written learning notes, not proof that formal review and retrospective ceremonies occurred. Confirm that the Jira board and Confluence pages are accessible to the instructor before submission.
 
 ## 12. How I Used AI During Development
 
@@ -252,21 +283,26 @@ One lesson I learned is that an Express health check alone does not prove the da
 - **GitHub repository:** <https://github.com/edpowell1967-crypto/expat-essentials-france>
 - **Deployed application:** <https://expat-essentials-frontend-184092474603.europe-west9.run.app>
 - **Backend health:** <https://expat-essentials-backend-184092474603.europe-west9.run.app/api/health>
+- **Backend readiness:** <https://expat-essentials-backend-184092474603.europe-west9.run.app/api/ready>
 - **Products through the frontend proxy:** <https://expat-essentials-frontend-184092474603.europe-west9.run.app/api/products>
 - **GitHub Actions:** <https://github.com/edpowell1967-crypto/expat-essentials-france/actions>
 - **Deployment pull request:** [PR #13 (merged)](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/13)
+- **Expanded search:** [PR #21](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/21) | [PR #24 reliability](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/24)
+- **Root Dockerfile:** [PR #22](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/22)
+- **Product Suggestions:** [PR #23](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/23)
 - **Jira board:** [Link from `main`](https://edpowell1967.atlassian.net/jira/software/c/projects/EEFM/boards/5/backlog?epics=visible&issueParent=10115%2C10116&atlOrigin=eyJpIjoiYjgzZjI3NDZiMDExNDJlYWE0ZTQ4YThmMzc4NGM4NmYiLCJwIjoiaiJ9) | [Direct board link](https://edpowell1967.atlassian.net/jira/software/c/projects/EEFM/boards/5/backlog?epics=visible&issueParent=10115%2C10116&atlOrigin=eyJpIjoiZjZmMTUyMjI5ZGMyNDUzM2ExZWExZTU5MjhiMTRhZmIiLCJwIjoiaiJ9)
 - **Confluence:** [Project overview from `main`](https://edpowell1967.atlassian.net/wiki/x/YoAC) | [Confluence space overview](https://edpowell1967.atlassian.net/wiki/spaces/~712020ce8b22f571dd40b885276b6b4fb63921/overview)
+- **Confluence planning notes:** [December 9 notes](https://edpowell1967.atlassian.net/wiki/spaces/~712020ce8b22f571dd40b885276b6b4fb63921/pages/1572875/Expat-Essentials-France-Thoughts-and-Planning-Notes-9-Dec-2026) | [December 13 future-planning notes](https://edpowell1967.atlassian.net/wiki/spaces/~712020ce8b22f571dd40b885276b6b4fb63921/pages/1540124/Expat-Essentials-France-Future-Updates-and-Development-Planning-Notes-13-Dec-2026) | [AI development notes](https://edpowell1967.atlassian.net/wiki/spaces/~712020ce8b22f571dd40b885276b6b4fb63921/pages/1572885/AI-role-in-development-my-project)
 
 ## Final Project Requirements and How They Were Met
 
 | Requirement | Points | How I Met the Requirement | Evidence | Status |
 | --- | ---: | --- | --- | --- |
-| Application | 50 | The deployed app provides the product guide, search, category filtering, French alternatives, empty and error states, and retry. The responsive layout and retry/error states are enhancements beyond the original catalogue. Product database access uses environment variables rather than credentials in source. The instructor should still assess whether the UI is professional and the code meets the course's clean-code standard. | [`frontend/src/App.jsx`](frontend/src/App.jsx), [`frontend/src/App.css`](frontend/src/App.css), [`backend/server.js`](backend/server.js), [`backend/db.js`](backend/db.js), [`frontend/src/App.test.jsx`](frontend/src/App.test.jsx) | Needs verification |
-| CI/CD | 30 | GitHub Actions runs tests for pushes and pull requests to `main`; deployment waits for the checks job and runs on pushes to `main`. The workflow includes health/readiness checks and failure handling. Rollback verification was exercised with mock scenarios, not a production failure. | [`.github/workflows/ci.yml`](.github/workflows/ci.yml), [PR #17](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/17), [PR #18](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/18) | Complete |
-| Containerization | 20 | The frontend and backend have Dockerfiles and Compose builds the three-service local stack. Environment variables are configured with `.env` and `.env.example`, and Docker instructions are included above. There is no root-level Dockerfile. Cross-platform operation has not been separately tested. | [`frontend/Dockerfile`](frontend/Dockerfile), [`backend/Dockerfile`](backend/Dockerfile), [`docker-compose.yml`](docker-compose.yml), [`.env.example`](.env.example) | Needs verification |
-| Cloud Deployment | 25 | The public Cloud Run frontend and production API have been verified, including database readiness and product responses. Production service settings are managed in Google Cloud. Long-term availability or uptime has not been established by the repository evidence. | [Live application](https://expat-essentials-frontend-184092474603.europe-west9.run.app), [workflow](.github/workflows/ci.yml), `/api/health`, `/api/ready` | Needs verification |
-| Git Workflow | 25 | The commit history shows feature branches, descriptive commits, and merged pull requests. The repository does not prove reviewer approvals or which commits belonged to each Jira sprint. | [PR #13](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/13), [PR #17](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/17), [PR #18](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/18), Git history | Needs verification |
-| Project Management | 25 | The assignment uses three sprint themes, but the repository does not verify Jira stories/tasks, sprint reviews, retrospectives, or time tracking. The Confluence project page requires sign-in when checked, so its contents and instructor access need confirmation. | [`docs/Project-Proposal.md`](docs/Project-Proposal.md), [`docs/JIRA_URL.md`](docs/JIRA_URL.md), [`docs/confluence_link.md`](docs/confluence_link.md) | Needs verification |
-| Documentation | 25 | This README includes setup, stack, architecture, testing, and specific AI-use examples. The repository does not identify AI-generated code comments. | [`README.md`](README.md), [`docs/Project-Proposal.md`](docs/Project-Proposal.md), source files | Needs verification |
+| Application | 50 | The application provides product browsing, expanded search, category filtering, French alternatives, loading/error/retry states, responsive layout, and Product Suggestions. Accounts, affiliate links, product details, and reviews/ratings are not verified as implemented. Instructor scoring of UI quality and code quality is still required. | [`frontend/src/App.jsx`](frontend/src/App.jsx), [`frontend/src/App.css`](frontend/src/App.css), [`backend/server.js`](backend/server.js), [`backend/db.js`](backend/db.js), [`frontend/src/App.test.jsx`](frontend/src/App.test.jsx), [PR #23](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/23), [PR #24](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/24) | Needs instructor review |
+| CI/CD | 30 | GitHub Actions runs checks for pushes and pull requests to `main`; deployment waits for successful checks. The workflow includes health/readiness checks and rollback handling. Rollback verification used mock scenarios, not an induced production failure. | [`.github/workflows/ci.yml`](.github/workflows/ci.yml), [PR #13](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/13), [PR #17](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/17), [PR #18](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/18) | Evidence available |
+| Containerization | 20 | A root multi-stage Dockerfile builds the frontend; separate frontend/backend Dockerfiles and Compose provide the full local stack. Environment variables use `.env` and `.env.example`; no credentials are embedded in the images. Cross-platform operation has not been separately tested. | [Root `Dockerfile`](https://github.com/edpowell1967-crypto/expat-essentials-france/blob/main/Dockerfile), [`frontend/Dockerfile`](frontend/Dockerfile), [`backend/Dockerfile`](backend/Dockerfile), [`docker-compose.yml`](docker-compose.yml), [`.env.example`](.env.example), [PR #22](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/22) | Evidence available; cross-platform check outstanding |
+| Cloud Deployment | 25 | Cloud Run frontend/backend, Cloud SQL readiness, and product API responses have point-in-time verification. Jira EEFM-27 records production testing of Product Suggestions; recheck current deployments and live links before submission. Long-term uptime is not established. | [Live application](https://expat-essentials-frontend-184092474603.europe-west9.run.app), [workflow](.github/workflows/ci.yml), [`/api/health`](https://expat-essentials-backend-184092474603.europe-west9.run.app/api/health), [`/api/ready`](https://expat-essentials-backend-184092474603.europe-west9.run.app/api/ready) | Point-in-time evidence |
+| Git Workflow | 25 | Feature branches and merged pull requests document changes to deployment, tests, rollback, search, containerization, and suggestions. Reviewer approvals should be confirmed in the PR records. | [PR #13](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/13), [PR #17](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/17), [PR #18](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/18), [PR #21](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/21), [PR #22](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/22), [PR #23](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/23), [PR #24](https://github.com/edpowell1967-crypto/expat-essentials-france/pull/24) | Evidence available; review records to confirm |
+| Project Management | 25 | Jira export confirms three completed sprint epics and 14h 15m recorded aggregate time. Formal review/retrospective records are not in the export; EEFM-32 has conflicting parent/sprint data, and some completed child issues have open parent epics. | [Jira board](https://edpowell1967.atlassian.net/jira/software/c/projects/EEFM/boards/5/backlog?epics=visible&issueParent=10115%2C10116&atlOrigin=eyJpIjoiYjgzZjI3NDZiMDExNDJlYWE0ZTQ4YThmMzc4NGM4NmYiLCJwIjoiaiJ9), [Confluence space](https://edpowell1967.atlassian.net/wiki/spaces/~712020ce8b22f571dd40b885276b6b4fb63921/overview) | Evidence available; records to reconcile |
+| Documentation | 25 | This README includes setup, stack, architecture, tests, AI-use examples, Jira sprint records, and rubric evidence. Confirm Confluence access and whether AI-generated comments need to be identified. | [`README.md`](README.md), [`docs/Project-Proposal.md`](docs/Project-Proposal.md), [`docs/Minimum_Viable_Product_Definition.md`](docs/Minimum_Viable_Product_Definition.md) | Evidence available; access to confirm |
 | **Total** | **200** |  |  |  |
