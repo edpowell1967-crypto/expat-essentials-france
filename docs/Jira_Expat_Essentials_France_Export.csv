@@ -1,0 +1,887 @@
+﻿Summary,Issue key,Issue id,Issue Type,Status,Project key,Project name,Project type,Project lead,Project lead id,Project description,Priority,Resolution,Assignee,Assignee Id,Reporter,Reporter Id,Creator,Creator Id,Created,Updated,Last Viewed,Resolved,Due date,Votes,Labels,Description,Environment,Watchers,Watchers Id,Log Work,Original estimate,Remaining Estimate,Time Spent,Work Ratio,Σ Original Estimate,Σ Remaining Estimate,Σ Time Spent,Security Level,Custom field (Actual end),Custom field (Actual start),Custom field (Approvals),Custom field (Atlassian Project),Custom field (Change reason),Custom field (Change risk),Custom field (Change type),Custom field (Development),Custom field (Epic Color),Custom field (Epic Name),Custom field (Epic Status),Custom field (Focus Areas),Custom field (Goals),Custom field (Impact),Custom field (Incident manager),Custom field (Issue color),Custom field (Locked forms),Custom field (Open forms),Custom field (Rank),Custom field (Request Type),Custom field (Sentiment),Sprint,Custom field (Start date),Custom field (Status pages),Custom field (Story Points),Custom field (Story point estimate),Custom field (Submitted forms),Custom field (Target end),Custom field (Target start),Custom field (Team),Custom field (Total forms),Custom field (Work item created forms),Custom field ([CHART] Date of First Response),Custom field ([CHART] Time in Status),Comment,Parent,Parent key,Parent summary,Status category,Status category changed
+Create GitHub repository and README,EEFM-1,10083,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:47 PM,19/Dec/26 6:46 PM,,,0,"sprint-1---application-foundation,expat-essentials,mvp","{quote}*Completed: Source Repository and Project Documentation*
+
+Created the GitHub repository for Expat Essentials France and established the initial project structure.
+
+*Completed work:*
+
+* Created the GitHub repository.
+* Defined the project scope and MVP objectives.
+* Selected React and Vite for the frontend.
+* Selected Node.js and Express for the backend.
+* Selected PostgreSQL for database storage.
+* Established the initial application directory structure.
+* Documented the technology stack and development setup in README.md.
+* Established Git version control for tracking development changes.
+
+*Result:* The project repository and documentation foundation were established successfully, supporting development throughout all three sprints.{quote}
+
+h3. Evidence
+
+*GitHub repository:*
+[Expat Essentials France|https://github.com/edpowell1967-crypto/expat-essentials-france]
+
+*Documentation:*
+[Project README|https://github.com/edpowell1967-crypto/expat-essentials-france]",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,;13/Dec/26 7:22 PM;4299be66-d151-4334-b1b0-4b3a22b6162a;1800,,0,1800,,,0,1800,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000ik:,,,SPRINT1 Application Foundation,06/Dec/26 12:00 AM,,,,,,,,,,,,,10115,EEFM-33,Sprint 1: Build Application Foundation,Done,13/Dec/26 3:56 PM
+Set up React and Vite frontend,EEFM-2,10084,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:47 PM,19/Dec/26 6:47 PM,,,0,"sprint-1---application-foundation,expat-essentials,mvp","{quote}*Completed: React/Vite Application Setup*
+
+Created the initial React frontend using Vite for the Expat Essentials France application.
+
+*Completed work:*
+
+* Initialized the React application using Vite.
+* Established the frontend project structure.
+* Configured the required Node.js dependencies.
+* Created the initial application entry point.
+* Verified that the application starts successfully in the local development environment.
+* Confirmed that the React application renders correctly in a web browser.
+
+*Result:* The React/Vite development environment was successfully established, providing the foundation for building the Expat Essentials France user interface.{quote}
+
+h3. Evidence
+
+* *GitHub repository:* [Expat Essentials France|https://github.com/edpowell1967-crypto/expat-essentials-france]
+* *Frontend source:* {{frontend/}}
+* *Configuration:* {{frontend/package.json}}, {{frontend/vite.config.js}}
+* *Application entry point:* {{frontend/src/main.jsx}}",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,;13/Dec/26 7:23 PM;4299be66-d151-4334-b1b0-4b3a22b6162a;1800,,0,1800,,,0,1800,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000iy:,,,SPRINT1 Application Foundation,,,,,,,,,,,,,,10115,EEFM-33,Sprint 1: Build Application Foundation,Done,13/Dec/26 3:56 PM
+Build Expat Essentials France homepage,EEFM-3,10085,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:48 PM,19/Dec/26 6:48 PM,,,0,"sprint-1---application-foundation,expat-essentials,mvp","{quote}*Completed: Homepage Development and Local Verification*
+
+Developed the initial homepage for the Expat Essentials France React application and successfully verified that it displayed in the local development environment.
+
+*Completed work:*
+
+* Created the initial homepage using React.
+* Established the basic page layout and application structure.
+* Added the Expat Essentials France project branding.
+* Implemented the initial user interface components.
+* Applied CSS styling to improve the appearance and readability of the homepage.
+* Started the application locally and verified that the homepage rendered correctly in a web browser.
+
+*Result:* The homepage was successfully implemented and tested locally, establishing the foundation for product search, category filtering, and French alternative features developed during subsequent sprints.{quote}
+
+h3. Evidence
+
+* *GitHub repository:* [Expat Essentials France|https://github.com/edpowell1967-crypto/expat-essentials-france]
+* *Homepage implementation:* {{frontend/src/App.jsx}}
+* *Homepage styling:* {{frontend/src/App.css}}
+* *Global styling:* {{frontend/src/index.css}}",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000j4:,,,SPRINT1 Application Foundation,,,,,,,,,,,,,,10115,EEFM-33,Sprint 1: Build Application Foundation,Done,13/Dec/26 3:56 PM
+Create Node.js Express API,EEFM-4,10086,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:49 PM,19/Dec/26 6:48 PM,,,0,"sprint-1---application-foundation,expat-essentials,mvp","{quote}*Completed: Node.js and Express Backend API*
+
+Developed the Node.js and Express backend for Expat Essentials France, providing the API foundation for communication between the React frontend and PostgreSQL database.
+
+*Completed work:*
+
+* Created the backend application using Node.js and Express.
+* Established the backend project structure and dependencies.
+* Implemented the {{/api/health}} endpoint to verify that the server is running.
+* Implemented the {{/api/products}} endpoint to retrieve American product information.
+* Implemented the {{/api/categories}} endpoint to retrieve product categories.
+* Configured database connectivity through PostgreSQL.
+* Added basic API error handling.
+* Verified that the API endpoints return the expected responses.
+
+*Result:* The Express backend was successfully implemented and tested, providing the API services required by the React frontend.{quote}
+
+h3. Evidence
+
+* *GitHub repository:* [Expat Essentials France|https://github.com/edpowell1967-crypto/expat-essentials-france]
+* *Backend implementation:* {{backend/server.js}}
+* *Database configuration:* {{backend/db.js}}
+* *Backend dependencies:* {{backend/package.json}}",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000jh:,,,SPRINT1 Application Foundation,,,,,,,,,,,,,,10115,EEFM-33,Sprint 1: Build Application Foundation,Done,13/Dec/26 3:56 PM
+Configure PostgreSQL with Docker Compose,EEFM-5,10087,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:50 PM,19/Dec/26 6:49 PM,,,0,"sprint-1---application-foundation,expat-essentials,mvp","{quote}*Completed: PostgreSQL Database Setup Using Docker*
+
+Successfully configured and started PostgreSQL 16 in Docker to provide the database foundation for Expat Essentials France.
+
+*Completed work:*
+
+* Created a PostgreSQL 16 database container using Docker.
+* Configured database connection settings through environment variables.
+* Established persistent database storage using a Docker volume.
+* Configured database credentials for local development.
+* Verified that the PostgreSQL container started successfully.
+* Confirmed that the database was accessible from the development environment.
+* Established the database infrastructure needed to store American products, categories, and French alternatives.
+
+*Result:* PostgreSQL 16 was successfully deployed locally in Docker with persistent storage, providing a reliable database environment for application development.{quote}
+
+h3. Evidence
+
+* *GitHub repository:* [Expat Essentials France|https://github.com/edpowell1967-crypto/expat-essentials-france]
+* *Docker configuration:* {{docker-compose.yml}}
+* *Database initialization:* {{database/init.sql}}
+* *Environment template:* {{.env.example}}",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000jm:,,,SPRINT1 Application Foundation,,,,,,,,,,,,,,10115,EEFM-33,Sprint 1: Build Application Foundation,Done,13/Dec/26 4:04 PM
+"Create products, categories, and alternatives tables",EEFM-6,10088,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:51 PM,19/Dec/26 6:50 PM,,,0,"sprint-1---application-foundation,expat-essentials,mvp","{quote}*Completed: PostgreSQL Database Schema*
+
+Created the PostgreSQL database structure for Expat Essentials France during Sprint 1.
+
+Implemented three tables:
+
+* *products:* Stores American product names, descriptions, and category relationships.
+* *categories:* Organizes products into Food, Household, and Personal Care.
+* *french_alternatives:* Stores French equivalents, descriptions, and related product information.
+
+Established primary keys and relationships between the tables to support reliable data retrieval.
+
+Added initial sample records containing five American products, three categories, and five French alternatives.
+
+Verified that the Express backend can retrieve product information from PostgreSQL.
+
+*Result:* The database foundation was successfully established and supports the application's core MVP functionality.{quote}
+
+h3. Acceptance Criteria
+
+||Requirement||Status||
+|PostgreSQL database configured|✅|
+|{{products}} table created|✅|
+|{{categories}} table created|✅|
+|{{french_alternatives}} table created|✅|
+|Primary keys configured|✅|
+|Table relationships established|✅|
+|Sample data inserted|✅|
+|Backend retrieves database records|✅|",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000jy:,,,SPRINT1 Application Foundation,,,,,,,,,,,,,,10115,EEFM-33,Sprint 1: Build Application Foundation,Done,13/Dec/26 3:56 PM
+Seed five sample American products,EEFM-7,10089,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:52 PM,19/Dec/26 6:51 PM,,,0,"sprint-1---application-foundation,expat-essentials,mvp","*Completed: Initial Product Data*
+
+Added five sample American products to the Expat Essentials France PostgreSQL database:
+
+# Peanut butter
+# Ranch dressing
+# Baking soda
+# Paper towels
+# Cotton swabs
+
+Assigned each product to its appropriate category: Food, Household, or Personal Care.
+
+Verified the records using SQL queries to confirm that the products were stored correctly.
+
+Also confirmed that the Express backend successfully retrieves these products through the {{/api/products}} endpoint.
+
+*Result:* The initial product dataset was successfully created and supports the application's core MVP functionality.
+
+h3. Acceptance Criteria
+
+||Requirement||Status||
+|Five sample products added|✅|
+|Products stored in PostgreSQL|✅|
+|Correct categories assigned|✅|
+|Product records verified using SQL|✅|
+|Express API retrieves products|✅|
+|Products displayed in React frontend|✅|",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000k2:,,,SPRINT1 Application Foundation,,,,,,,,,,,,,,10115,EEFM-33,Sprint 1: Build Application Foundation,Done,13/Dec/26 3:56 PM
+Verify initial API and database queries,EEFM-8,10090,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:52 PM,19/Dec/26 6:52 PM,,,0,"sprint-1---application-foundation,expat-essentials,mvp","{quote}*Completed: Database and API Verification*
+
+Tested the initial PostgreSQL database queries and Express API endpoints for Expat Essentials France.
+
+*Verification completed:*
+
+* Confirmed PostgreSQL queries successfully retrieve product information.
+* Verified the database contains five American products.
+* Confirmed product categories and French alternatives are retrieved correctly.
+* Tested the initial Express API endpoints.
+* Verified successful requests return HTTP 200.
+* Confirmed the API returns product information in JSON format.
+
+*Result:* The initial database and backend API functionality was verified and provides a working foundation for the React frontend.{quote}
+
+h3. Acceptance Criteria
+
+||Requirement||Status||
+|PostgreSQL queries execute successfully|✅|
+|Product records retrieved|✅|
+|Category information retrieved|✅|
+|French alternatives retrieved|✅|
+|API endpoints respond successfully|✅|
+|HTTP 200 responses verified|✅|
+|JSON responses returned|✅|",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000kd:,,,SPRINT1 Application Foundation,,,,,,,,,,,,,,10115,EEFM-33,Sprint 1: Build Application Foundation,Done,13/Dec/26 3:56 PM
+Connect Express API to PostgreSQL,EEFM-9,10091,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:53 PM,19/Dec/26 6:53 PM,,,0,"sprint-2---integration-and-docker,expat-essentials,mvp","{quote}*Completed: Express and PostgreSQL Integration*
+
+Installed the Node.js {{pg}} package and connected the Express backend to PostgreSQL.
+
+*Work completed:*
+
+* Configured PostgreSQL connectivity using the {{pg}} library.
+* Updated the product, category, and French alternative API routes to retrieve information from PostgreSQL.
+* Used a shared database connection pool to manage database queries.
+* Configured database connection settings through environment variables rather than hardcoded credentials.
+* Verified the API successfully retrieves product records, categories, and French alternatives.
+* Confirmed successful API requests return HTTP 200 and JSON responses.
+
+*Result:* The Express backend now retrieves application data directly from PostgreSQL rather than relying on hardcoded product information.{quote}
+
+h3. Acceptance Criteria
+
+||Requirement||Status||
+|{{pg}} package installed|✅|
+|Express connected to PostgreSQL|✅|
+|Products route queries database|✅|
+|Categories route queries database|✅|
+|French alternatives route queries database|✅|
+|Shared connection pool configured|✅|
+|Environment variables used|✅|
+|API requests return JSON|✅|",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000kg:,,,Sprint 2: Integration and Dock,,,,,,,,,,,,,,10116,EEFM-34,Sprint 2: Integration and Docker,Done,13/Dec/26 5:59 PM
+Connect React frontend to Express API,EEFM-10,10092,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:54 PM,19/Dec/26 6:53 PM,,,0,"sprint-2---integration-and-docker,expat-essentials,mvp","{quote}*Completed: React and Express API Integration*
+
+Connected the React frontend to the Express backend so the application retrieves product, category, and French alternative information dynamically.
+
+*Work completed:*
+
+* Configured React to fetch data from Express API endpoints.
+* Connected product data to the frontend display.
+* Retrieved product categories for filtering.
+* Retrieved French alternatives associated with American products.
+* Implemented loading and error handling for API requests.
+* Verified that the frontend displays data returned by the backend.
+
+*Testing performed:*
+
+* Confirmed that five American products load successfully.
+* Verified that three product categories are available.
+* Confirmed that French alternatives display correctly.
+* Tested product search and category filtering.
+* Verified successful API responses.
+
+*Result:* React successfully communicates with Express and displays PostgreSQL-backed product information.{quote}
+
+h3. Acceptance Criteria
+
+||Requirement||Status||
+|React connects to Express API|✅|
+|Products retrieved dynamically|✅|
+|Categories retrieved dynamically|✅|
+|French alternatives retrieved|✅|
+|Loading state implemented|✅|
+|API error handling implemented|✅|
+|Product information displays|✅|
+
+h3.  Evidence
+
+# {{frontend/src/App.jsx}} showing the API requests.
+# {{backend/server.js}} showing the API endpoints.
+# Screenshot of the application displaying products and alternatives.
+# Successful API responses from {{/api/products}}, {{/api/categories}}, and {{/api/alternatives}}.",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000kq:,,,Sprint 2: Integration and Dock,,,,,,,,,,,,,"13/Dec/26 4:12 PM;712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921;During Sprint 2, I connected the different parts of Expat Essentials France. The React frontend now retrieves product information from the Express backend, which connects to PostgreSQL. I also added product search, categories, and French alternatives. I created Docker containers and used Docker Compose to run the application locally. I tested the website and API endpoints to make sure everything worked correctly.",10116,EEFM-34,Sprint 2: Integration and Docker,Done,13/Dec/26 6:00 PM
+Implement product search,EEFM-11,10093,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:55 PM,19/Dec/26 6:55 PM,,,0,"sprint-2---integration-and-docker,expat-essentials,mvp","{quote}*Completed: Product Search Functionality*
+
+Implemented product search in the React frontend for Expat Essentials France.
+
+*Work completed:*
+
+* Added a search interface that allows users to find American products.
+* Connected search functionality to product information retrieved from the Express API.
+* Implemented filtering based on product names.
+* Added an empty-results message when no products match.
+* Added the ability to clear the search and display all products again.
+
+*Testing performed:*
+
+* Searched for ""Peanut butter"" and verified the matching product.
+* Searched for ""Baking soda"" and verified the matching product.
+* Tested a nonexistent product and confirmed the empty-results message.
+* Cleared the search and confirmed the product list was restored.
+* Verified search functionality through automated frontend tests.
+
+*Result:* Users can successfully search the product catalog returned by the Express backend.{quote}
+
+h3. Acceptance Criteria
+
+||Requirement||Status||
+|Product search interface implemented|✅|
+|Search uses API product data|✅|
+|Matching products displayed|✅|
+|Nonmatching products excluded|✅|
+|Empty-results message displayed|✅|
+|Search reset works|✅|
+|Automated search tests pass|✅|",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000ks:,,,Sprint 2: Integration and Dock,,,,,,,,,,,,,,10116,EEFM-34,Sprint 2: Integration and Docker,Done,13/Dec/26 6:00 PM
+Display French alternatives and categories,EEFM-12,10094,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:56 PM,19/Dec/26 6:56 PM,,,0,"sprint-2---integration-and-docker,expat-essentials,mvp","{quote}*Completed: French Alternatives and Product Categories*
+
+Implemented the display of French product alternatives and categories in the Expat Essentials France React application.
+
+*Work completed:*
+
+* Connected the frontend to the Express API to retrieve database-backed product information.
+* Displayed French alternatives alongside their corresponding American products.
+* Displayed product categories retrieved from PostgreSQL.
+* Implemented category filtering to help users browse products.
+* Organized products into Food, Household, and Personal Care categories.
+
+*Testing completed:*
+
+* Verified that all five American products display their corresponding French alternatives.
+* Confirmed that all three categories load correctly.
+* Tested category filtering to ensure only matching products appear.
+* Verified that selecting All restores the complete product list.
+* Confirmed functionality through automated React tests and production browser testing.
+
+*Result:* Users can browse American products by category and view French alternatives retrieved from the backend database.{quote}
+
+h3. Acceptance Criteria
+
+||Requirement||Status||
+|French alternatives displayed|✅|
+|Alternatives linked to American products|✅|
+|Categories retrieved from database|✅|
+|Food category displayed|✅|
+|Household category displayed|✅|
+|Personal Care category displayed|✅|
+|Category filtering works|✅|
+|Automated tests passing|✅|
+
+h3. ",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000l1:,,,Sprint 2: Integration and Dock,,,,,,,,,,,,,,10116,EEFM-34,Sprint 2: Integration and Docker,Done,13/Dec/26 6:00 PM
+Create frontend and backend Dockerfiles,EEFM-13,10095,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:57 PM,19/Dec/26 6:56 PM,,,0,"sprint-2---integration-and-docker,expat-essentials,mvp","{quote}*Completed: Frontend and Backend Docker Containerization*
+
+Created separate Dockerfiles for the React frontend and Node.js/Express backend of Expat Essentials France.
+
+*Work completed:*
+
+* Created {{frontend/Dockerfile}} to build the React application and serve it using Nginx.
+* Created {{backend/Dockerfile}} to package and run the Express API.
+* Configured the containers to communicate through Docker networking.
+* Used environment variables for application and database configuration.
+* Added {{.dockerignore}} files to exclude unnecessary files from Docker builds.
+* Created an additional root-level Dockerfile to support the final assignment requirements.
+
+*Testing completed:*
+
+* Successfully built frontend and backend Docker images.
+* Started both application containers.
+* Verified that Nginx serves the React application.
+* Confirmed that the frontend can communicate with Express through the API proxy.
+* Verified backend connectivity to PostgreSQL.
+* Confirmed that the application returns five products and their French alternatives.
+
+*Result:* Both application components run successfully in Docker containers, providing a consistent environment for local development and cloud deployment.{quote}
+
+h3. Acceptance Criteria
+
+||Requirement||Status||
+|Frontend Dockerfile created|✅|
+|Backend Dockerfile created|✅|
+|React application runs in Nginx|✅|
+|Express API runs in Node.js|✅|
+|Containers communicate successfully|✅|
+|Environment variables configured|✅|
+|Docker images build successfully|✅|
+|Application works in containers|✅|",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000l2:,,,Sprint 2: Integration and Dock,,,,,,,,,,,,,,10116,EEFM-34,Sprint 2: Integration and Docker,Done,13/Dec/26 6:00 PM
+Configure full Docker Compose stack,EEFM-14,10096,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:58 PM,19/Dec/26 6:57 PM,,,0,"sprint-2---integration-and-docker,expat-essentials,mvp","{quote}*Completed: Full Docker Compose Stack*
+
+Configured Docker Compose to run the complete Expat Essentials France application locally.
+
+*Work completed:*
+
+* Created and configured {{docker-compose.yml}}.
+* Integrated three services: React/Nginx frontend, Node.js/Express backend, and PostgreSQL database.
+* Configured Docker networking to allow communication between services.
+* Used environment variables for database connectivity and application configuration.
+* Configured PostgreSQL persistent storage.
+* Implemented Nginx reverse proxy routing for API requests.
+
+*Testing completed:*
+
+* Successfully started the application using Docker Compose.
+* Verified that the frontend serves the React application.
+* Confirmed that the frontend communicates with the Express backend.
+* Verified PostgreSQL connectivity using the {{/api/ready}} endpoint in a fresh test stack.
+* Confirmed that the application retrieves five products from a freshly initialized database.
+* Validated the Compose configuration using {{docker compose config --quiet}}.
+
+*Result:* Docker Compose provides a working local environment for running the frontend, backend, and PostgreSQL together.{quote}
+
+h3. Acceptance Criteria
+
+||Requirement||Status||
+|Docker Compose file created|✅|
+|Frontend service configured|✅|
+|Backend service configured|✅|
+|PostgreSQL service configured|✅|
+|Docker networking works|✅|
+|Database connectivity verified|✅|
+|Persistent storage configured|✅|
+|API reverse proxy works|✅|
+|Compose configuration validated|✅|",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000la:,,,Sprint 2: Integration and Dock,,,,,,,,,,,,,,10116,EEFM-34,Sprint 2: Integration and Docker,Done,13/Dec/26 6:00 PM
+Test local application and API endpoints,EEFM-15,10097,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 7:00 PM,19/Dec/26 6:58 PM,,,0,"sprint-2---integration-and-docker,expat-essentials,mvp","{quote}*Completed: Local Application and API Testing*
+
+Successfully tested the Expat Essentials France application in the local Docker environment.
+
+*Testing completed:*
+
+* Verified that the React frontend loads successfully.
+* Confirmed that the Express backend responds to API requests.
+* Verified that PostgreSQL provides product information.
+* Confirmed that all five American products and their French alternatives are available.
+* Tested product search and category filtering.
+* Verified that Docker containers start and run successfully.
+* Confirmed that the frontend communicates with the backend through the Nginx reverse proxy.
+
+*Validation results:*
+
+* React application: Passed
+* Express API: Passed
+* PostgreSQL connectivity: Passed
+* Product retrieval: 5 products
+* French alternatives: 5
+* Product search: Passed
+* Category filtering: Passed
+* Docker containers: Running
+
+*Result:* The local application and its API endpoints were successfully validated, meeting the Sprint 2 integration and testing requirements.{quote}
+
+h3. Acceptance Criteria
+
+||Requirement||Status||
+|React frontend loads locally|✅|
+|Express backend responds|✅|
+|PostgreSQL connection works|✅|
+|Five products retrieved|✅|
+|French alternatives displayed|✅|
+|Product search works|✅|
+|Category filtering works|✅|
+|Docker containers running|✅|",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000lp:,,,Sprint 2: Integration and Dock,,,,,,,,,,,,,,10116,EEFM-34,Sprint 2: Integration and Docker,Done,13/Dec/26 6:00 PM
+Create GitHub Actions CI workflow,EEFM-16,10098,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:32 PM,19/Dec/26 7:00 PM,,,0,"sprint-3---ci-and-cloud-deployment,expat-essentials,mvp","Configure GitHub Actions to automatically validate the Expat Essentials France application whenever code changes are submitted.
+
+*Implementation Completed*
+
+* Created {{.github/workflows/ci.yml}}.
+* Configured automated checks for pushes and pull requests.
+* Added frontend dependency installation and linting.
+* Added automated frontend tests using Vitest.
+* Added frontend production build verification.
+* Added backend automated unit tests.
+* Added JavaScript syntax validation.
+* Added Docker image builds for frontend and backend.
+* Configured deployment to depend on successful CI checks.
+
+*Verification*
+
+* GitHub Actions reported successful CI runs.
+* Frontend automated tests passed.
+* Backend automated tests passed.
+* Docker images built successfully.
+* Deployment was correctly skipped during pull-request validation.
+
+*Evidence*
+
+[GitHub Actions workflow runs|https://github.com/edpowell1967-crypto/expat-essentials-france/actions]
+
+*Acceptance Criteria*
+
+* Workflow runs automatically on pushes and pull requests.
+* Frontend tests and linting execute.
+* Backend tests execute.
+* Docker images build successfully.
+* Failed checks prevent the deployment job from proceeding.",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000lw:,,,Sprint 3: CI and Cloud Deploy,,,,,,,,,,,,,,10117,EEFM-35,Sprint 3: CI/CD and Cloud Deployment,Done,13/Dec/26 6:10 PM
+Verify automated CI checks,EEFM-17,10099,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:33 PM,19/Dec/26 7:00 PM,,,0,"sprint-3---ci-and-cloud-deployment,expat-essentials,mvp","*Objective*
+
+Verify that GitHub Actions automatically executes the Expat Essentials France testing and build pipeline when changes are submitted through GitHub.
+
+*Implementation Completed*
+
+* Configured GitHub Actions to run on pushes and pull requests.
+* Verified successful frontend linting.
+* Verified automated frontend tests.
+* Verified frontend production builds.
+* Verified backend unit tests.
+* Verified backend JavaScript syntax checks.
+* Verified frontend and backend Docker image builds.
+* Confirmed deployment is skipped during pull-request validation.
+
+*Verification Results*
+
+* GitHub Actions CI completed successfully.
+* Automated tests passed.
+* Docker image builds passed.
+* No blocking errors were reported.
+* Deployment was correctly skipped for the pull request.
+
+*Evidence*
+
+[GitHub Actions workflow history|https://github.com/edpowell1967-crypto/expat-essentials-france/actions]
+
+*Acceptance Criteria*
+
+* CI workflow starts automatically for pull requests.
+* Automated tests complete successfully.
+* Docker images build without errors.
+* GitHub reports a successful workflow.
+* Deployment does not run during pull-request checks.",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000ma:,,,Sprint 3: CI and Cloud Deploy,,,,,,,,,,,,,,10117,EEFM-35,Sprint 3: CI/CD and Cloud Deployment,Done,13/Dec/26 6:10 PM
+Create Google Cloud project and budget alerts,EEFM-18,10100,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:34 PM,19/Dec/26 6:33 PM,,,0,"sprint-3---ci-and-cloud-deployment,expat-essentials,mvp","*Objective*
+
+Configure Google Cloud Platform to host the Expat Essentials France application and support cloud-based deployment.
+
+*Implementation Completed*
+
+* Created Google Cloud project {{expat-essentials-france}}.
+* Configured Google Cloud CLI access.
+* Enabled billing for the project.
+* Configured billing alerts, subject to final verification.
+* Selected {{europe-west9}} as the deployment region.
+* Configured the environment for Cloud Run, Artifact Registry, and Cloud SQL.
+
+*Verification*
+
+* Google Cloud project is accessible through the CLI.
+* React frontend and Express backend have been deployed to Cloud Run.
+* Cloud SQL PostgreSQL is running in the selected region.
+* Production API and database-readiness checks have succeeded.
+
+*Evidence*
+
+[Google Cloud Console|https://console.cloud.google.com/home/dashboard?project=expat-essentials-france]
+
+*Acceptance Criteria*
+
+* Google Cloud project created.
+* Cloud Run services deployed.
+* Cloud SQL instance configured.
+* Billing budget and alert thresholds verified.
+* Cloud region documented.",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000mg:,,,Sprint 3: CI and Cloud Deploy,,,,,,,,,,,,,,10117,EEFM-35,Sprint 3: CI/CD and Cloud Deployment,Done,13/Dec/26 6:10 PM
+Create Artifact Registry repository,EEFM-19,10101,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:35 PM,19/Dec/26 6:35 PM,,,0,"sprint-3---ci-and-cloud-deployment,expat-essentials,mvp","*Objective*
+
+Configure Google Artifact Registry to securely store Docker images for the Expat Essentials France frontend and backend.
+
+*Implementation Completed*
+
+* Created the {{expat-essentials}} Docker repository in Google Artifact Registry.
+* Configured the repository in the {{europe-west9}} region.
+* Configured Docker authentication with Google Cloud.
+* Built Docker images for the React frontend and Express backend.
+* Successfully pushed both application images to Artifact Registry.
+* Configured GitHub Actions to build and push versioned images using Git commit identifiers.
+
+*Verification*
+
+* Artifact Registry accepted the Docker image uploads.
+* Frontend and backend images were used for Cloud Run deployments.
+* Docker builds passed in GitHub Actions.
+* Production services were accessible following deployment.
+
+*Evidence*
+
+[Google Artifact Registry|https://console.cloud.google.com/artifacts?project=expat-essentials-france]
+
+*Acceptance Criteria*
+
+* Artifact Registry Docker repository created.
+* Frontend Docker image successfully published.
+* Backend Docker image successfully published.
+* Cloud Run can deploy images from Artifact Registry.
+* Docker image builds included in CI/CD workflow.",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000mt:,,,Sprint 3: CI and Cloud Deploy,,,,,,,,,,,,,,10117,EEFM-35,Sprint 3: CI/CD and Cloud Deployment,Done,13/Dec/26 6:10 PM
+Deploy React frontend to Cloud Run,EEFM-20,10102,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:36 PM,19/Dec/26 6:35 PM,,,0,"sprint-3---ci-and-cloud-deployment,expat-essentials,mvp","*Objective*
+
+Deploy the Expat Essentials France React frontend to Google Cloud Run and make the application publicly accessible.
+
+*Implementation Completed*
+
+* Built the React frontend using Vite.
+* Configured Nginx to serve the production React application.
+* Corrected the Nginx upstream configuration to communicate with the deployed Express backend.
+* Built and published frontend Docker image {{v2}}.
+* Deployed the frontend image to Google Cloud Run in {{europe-west9}}.
+* Configured the frontend to serve the application publicly.
+* Preserved React client-side routing through Nginx.
+* Verified the frontend's {{/api/}} reverse proxy.
+
+*Verification*
+
+* The public frontend homepage loaded successfully.
+* The frontend {{/api/health}} endpoint returned a successful response.
+* The frontend {{/api/products}} endpoint returned all five American products with their French alternatives.
+* The production frontend successfully communicated with the Express backend.
+
+*Production URL*
+
+[Expat Essentials France|https://expat-essentials-frontend-184092474603.europe-west9.run.app]
+
+*Acceptance Criteria*
+
+* React frontend deployed to Google Cloud Run.
+* Public homepage accessible.
+* Nginx reverse proxy configured.
+* Backend API requests forwarded successfully.
+* Product catalog displayed.
+* Deployment region documented.",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000my:,,,Sprint 3: CI and Cloud Deploy,,,,,,,,,,,,,,10117,EEFM-35,Sprint 3: CI/CD and Cloud Deployment,Done,13/Dec/26 6:10 PM
+Deploy Express backend to Cloud Run,EEFM-21,10103,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:37 PM,19/Dec/26 6:36 PM,,,0,"sprint-3---ci-and-cloud-deployment,expat-essentials,mvp","*Objective*
+
+Deploy the Expat Essentials France Node.js/Express backend to Google Cloud Run and verify that the production API is accessible and functioning.
+
+*Implementation Completed*
+
+* Built the Express backend Docker image.
+* Published the backend image to Google Artifact Registry.
+* Deployed backend image {{v2}} to Google Cloud Run.
+* Configured the backend service in the {{europe-west9}} region.
+* Configured the application to use the Cloud Run runtime port.
+* Enabled access to the backend health endpoint.
+* Subsequently connected the backend to Cloud SQL PostgreSQL.
+* Added a PostgreSQL readiness endpoint to verify database connectivity.
+
+*Verification*
+
+* The production {{/api/health}} endpoint returned the expected running message.
+* The {{/api/ready}} endpoint returned {{ready}} and {{connected}}.
+* The {{/api/products}} endpoint returned five American products with their French alternatives.
+* The frontend successfully accessed the backend through its Nginx reverse proxy.
+
+*Production Backend URL*
+
+[Expat Essentials France Backend|https://expat-essentials-backend-184092474603.europe-west9.run.app]
+
+*Acceptance Criteria*
+
+* Backend Docker image built and published.
+* Backend deployed to Cloud Run.
+* API health endpoint accessible.
+* Cloud SQL connection verified.
+* Product data returned successfully.
+* Deployment region documented.",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000na:,,,Sprint 3: CI and Cloud Deploy,13/Dec/26 12:00 AM,,,,,,,,,,,,,10117,EEFM-35,Sprint 3: CI/CD and Cloud Deployment,Done,13/Dec/26 6:10 PM
+Document cloud database limitation,EEFM-22,10104,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:38 PM,19/Dec/26 6:38 PM,,,0,"sprint-3---ci-and-cloud-deployment,expat-essentials,mvp","*Objective*
+
+Identify and resolve the issue preventing the deployed Expat Essentials France frontend from displaying product data.
+
+*Original Problem*
+
+During the initial Cloud Run deployment, the React frontend loaded successfully, but the product catalog was empty.
+
+The application originally used a local PostgreSQL database that was not accessible to the cloud-hosted backend.
+
+*Resolution*
+
+* Identified the missing production database connection.
+* Selected Google Cloud SQL PostgreSQL as the production database solution.
+* Configured the Cloud SQL instance and application database.
+* Configured the Express backend to connect to Cloud SQL.
+* Configured database credentials using Google Cloud Secret Manager.
+* Populated the production database with the existing product records.
+* Verified the frontend's Nginx reverse proxy successfully communicates with the backend.
+* Added a PostgreSQL readiness endpoint to verify database connectivity.
+
+*Verification*
+
+* Production {{/api/ready}} returned {{ready}} and {{connected}}.
+* Production {{/api/products}} returned five American products.
+* All five French alternatives were included.
+* The React frontend successfully displayed the product catalog.
+
+*Production Evidence*
+
+[Expat Essentials France Products API|https://expat-essentials-frontend-184092474603.europe-west9.run.app/api/products]
+
+*Acceptance Criteria*
+
+* Original missing-data problem documented.
+* Root cause identified.
+* Cloud SQL database configured.
+* Backend connected to production database.
+* Product data available through the frontend.
+* Database readiness verified.",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000ne:,,,Sprint 3: CI and Cloud Deploy,14/Dec/26 12:00 AM,,,,,,,,,,,,,10117,EEFM-35,Sprint 3: CI/CD and Cloud Deployment,Done,13/Dec/26 6:10 PM
+Update MVP README and deployment links,EEFM-23,10105,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:39 PM,19/Dec/26 6:39 PM,,,0,"sprint-3---ci-and-cloud-deployment,expat-essentials,mvp","*Objective*
+
+Update the Expat Essentials France README to document local development, Docker containerization, Google Cloud deployment, and the application's current implementation status.
+
+*Implementation Completed*
+
+* Updated the project README with the application overview and technology stack.
+* Documented the React frontend, Express backend, and PostgreSQL database.
+* Included local development instructions.
+* Documented Docker and Docker Compose usage.
+* Added Google Cloud Run deployment information.
+* Included production frontend and backend URLs.
+* Documented GitHub Actions automated testing and deployment.
+* Added information about health checks and rollback safeguards.
+* Included the final assignment rubric alignment.
+* Documented the use of AI tools during development.
+* Preserved a previous README version for reference.
+
+*Verification*
+
+* README changes were committed to GitHub.
+* README content was reviewed against the current application architecture.
+* The final assignment rubric section was validated.
+* Production application URLs were tested successfully.
+
+*Evidence*
+
+[Expat Essentials France GitHub Repository|https://github.com/edpowell1967-crypto/expat-essentials-france]
+
+*Acceptance Criteria*
+
+* Project overview included.
+* Technology stack documented.
+* Local setup instructions included.
+* Docker instructions included.
+* Cloud deployment information included.
+* Production URLs documented.
+* CI/CD workflow explained.
+* AI development assistance documented.
+* Final rubric alignment included.",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000np:,,,Sprint 3: CI and Cloud Deploy,,,,,,,,,,,,,,10117,EEFM-35,Sprint 3: CI/CD and Cloud Deployment,Done,13/Dec/26 6:10 PM
+Verify Jira and Confluence public access,EEFM-32,10114,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,13/Dec/26 6:06 PM,,,,0,"future-backlog,expat-essentials",Confirm instructor can view both links without signing in. | Planned sprint: Future Backlog.,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000ns:,,,Sprint 3: CI and Cloud Deploy,,,,,,,,,,,,,,10115,EEFM-33,Sprint 1: Build Application Foundation,Done,13/Dec/26 5:59 PM
+Select and Configure Cloud Database Hosting,EEFM-24,10106,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,High,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:40 PM,19/Dec/26 6:40 PM,,19/Dec/26 12:00 AM,0,"future-backlog,expat-essentials","*Objective*
+
+Evaluate a production database hosting solution for Expat Essentials France and configure a secure PostgreSQL environment on Google Cloud Platform.
+
+*Implementation Completed*
+
+* Evaluated Google Cloud SQL as the preferred managed PostgreSQL hosting solution.
+* Selected Cloud SQL to support the existing React and Express application deployed on Google Cloud Run.
+* Created the Cloud SQL instance {{expat-essentials-db}}.
+* Selected PostgreSQL 18.
+* Configured the instance in the {{europe-west9}} region.
+* Created the application database {{expat_essentials}}.
+* Configured the application database user {{expat_app}}.
+* Configured database credentials using Google Cloud Secret Manager.
+* Connected the Express backend to Cloud SQL.
+* Verified database connectivity using the {{/api/ready}} endpoint.
+
+*Security Configuration*
+
+* Application database credentials are not hardcoded in the repository.
+* The backend uses runtime configuration to access PostgreSQL.
+* Database credentials are managed through Secret Manager.
+* Cloud Run uses its configured service identity to access required cloud resources.
+
+*Verification*
+
+* Cloud SQL instance reported {{RUNNABLE}}.
+* PostgreSQL version confirmed as 18.
+* Production {{/api/ready}} returned {{ready}} and {{connected}}.
+* Production {{/api/products}} returned five American products and their French alternatives.
+
+*Evidence*
+
+[Google Cloud SQL Console|https://console.cloud.google.com/sql/instances?project=expat-essentials-france]
+
+*Acceptance Criteria*
+
+* Appropriate PostgreSQL hosting solution selected.
+* Cloud SQL instance created.
+* Database and application user configured.
+* Credentials managed outside source code.
+* Cloud Run backend connected to Cloud SQL.
+* Database connectivity verified.",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000nv:,,,Sprint4 : Cloud DB and App Int,,,,,,,,,,,,,,10118,EEFM-36,Cloud Database and Application Integration,Done,19/Dec/26 6:02 PM
+Migrate PostgreSQL and Connect Express,EEFM-25,10107,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,High,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:42 PM,19/Dec/26 6:41 PM,,17/Dec/26 12:00 AM,0,"future-backlog,expat-essentials","*Objective*
+
+Migrate the existing Expat Essentials France PostgreSQL database to Google Cloud SQL and configure the Express backend to retrieve production data securely.
+
+*Implementation Completed*
+
+* Created the PostgreSQL database {{expat_essentials}} in Google Cloud SQL.
+* Migrated the existing database structure, including:
+** {{categories}}
+** {{products}}
+** {{french_alternatives}}
+* Populated the production database with three categories, five American products, and five French alternatives.
+* Configured the Express backend to connect to Cloud SQL PostgreSQL.
+* Configured database credentials using Google Cloud Secret Manager.
+* Updated the backend to use runtime database configuration.
+* Configured the frontend's Nginx reverse proxy to communicate with the deployed backend.
+* Added a PostgreSQL readiness endpoint to verify database connectivity.
+
+*Verification Completed*
+
+* Cloud SQL instance reported {{RUNNABLE}}.
+* {{/api/ready}} returned HTTP 200 with database status {{connected}}.
+* {{/api/products}} returned all five American products and their French alternatives.
+* The deployed frontend successfully retrieved product information through the backend API.
+
+*Additional Verification Required*
+
+Confirm that the production {{/api/categories}} and {{/api/alternatives}} endpoints return the expected records.
+
+*Evidence*
+
+[Production Products API|https://expat-essentials-frontend-184092474603.europe-west9.run.app/api/products]
+
+*Acceptance Criteria*
+
+* Database tables migrated.
+* Three categories available.
+* Five products available.
+* Five French alternatives available through the products API.
+* Backend securely connected to Cloud SQL.
+* Database readiness check passed.
+* Categories endpoint independently verified.
+* Alternatives endpoint independently verified.",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000o2:,,,Sprint4 : Cloud DB and App Int,14/Dec/26 12:00 AM,,,,,,,,,,,,,10118,EEFM-36,Cloud Database and Application Integration,Done,19/Dec/26 6:02 PM
+Connect Public React Frontend to Express,EEFM-26,10108,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:44 PM,19/Dec/26 6:42 PM,,,0,"future-backlog,expat-essentials","{quote}*Completed: Frontend and Backend Integration*
+
+Successfully connected the public React frontend to the deployed Express backend using an Nginx reverse proxy on Google Cloud Run.
+
+*Verification completed:*
+
+* Confirmed the public frontend retrieves product data from Express.
+* Verified that all five American products display correctly.
+* Confirmed that French alternatives appear with their corresponding products.
+* Tested category filtering for Food, Household, and Personal Care.
+* Verified product search and empty-search behavior.
+* Confirmed PostgreSQL connectivity using {{/api/ready}}.
+* Verified responsive layouts at desktop and mobile screen sizes.
+
+*Production application:* [https://expat-essentials-frontend-184092474603.europe-west9.run.app|https://expat-essentials-frontend-184092474603.europe-west9.run.app|smart-link] 
+
+*Result:* The public application successfully retrieves and displays product information from the deployed backend. Search, category filtering, and French alternatives were verified during production testing.{quote}
+
+h3. Acceptance criteria
+
+||Requirement||Status||
+|Public React frontend connects to Express|✅|
+|Product information loads|✅|
+|Product search works|✅|
+|Categories display and filter correctly|✅|
+|French alternatives display|✅|
+|PostgreSQL connection verified|✅|
+|Public website accessible|✅|",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000o7:,,,Sprint4 : Cloud DB and App Int,,,,,,,,,,,,,,10118,EEFM-36,Cloud Database and Application Integration,Done,19/Dec/26 6:02 PM
+Add community product suggestions,EEFM-27,10109,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 6:45 PM,19/Dec/26 6:44 PM,,,0,"future-backlog,expat-essentials","{quote}*Completed: Community Product Suggestions*
+
+Implemented and tested the Community Product Suggestions feature in the production Expat Essentials France application.
+
+The feature allows users to submit suggestions for American products and French alternatives.
+
+*Implementation includes:*
+
+* React product suggestion form.
+* Express API for processing submissions.
+* PostgreSQL storage for submitted suggestions.
+* Category validation.
+* Default {{pending}} status for new suggestions.
+
+*Production verification:*
+
+* Product Suggestions feature tested in the deployed application.
+* PostgreSQL migration previously validated.
+* Application functionality verified in Google Cloud.
+
+*Result:* Community Product Suggestions is implemented and production-tested.{quote}
+
+h3. Next steps in Jira",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000od:,,,,,,,,,,,,,,,,,10119,EEFM-37,Community Recommendations and Product Updates,Done,19/Dec/26 6:02 PM
+Add administrator review process,EEFM-28,10110,Task,To Do,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,13/Dec/26 4:35 PM,,,,0,"future-backlog,expat-essentials",Review and approve suggested changes before publication. | Planned sprint: Future Backlog.,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000oe:,,,,,,,,,,,,,,,,,10119,EEFM-37,Community Recommendations and Product Updates,To Do,13/Dec/26 3:23 PM
+Add product reviews and ratings,EEFM-29,10111,Task,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,19/Dec/26 7:02 PM,,,,0,"future-backlog,expat-essentials",Implement reviews and rating functionality. | Planned sprint: Future Backlog.,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000om:,,,,,,,,,,,,,,,,,10119,EEFM-37,Community Recommendations and Product Updates,Done,19/Dec/26 7:02 PM
+Add user registration and login,EEFM-30,10112,Task,To Do,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,13/Dec/26 4:35 PM,,,,0,"future-backlog,expat-essentials",Implement secure user accounts if needed. | Planned sprint: Future Backlog.,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000p1:,,,,,,,,,,,,,,,,,10119,EEFM-37,Community Recommendations and Product Updates,To Do,13/Dec/26 3:23 PM
+Consider optional affiliate links,EEFM-31,10113,Task,To Do,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:23 PM,13/Dec/26 4:36 PM,,,,0,"future-backlog,expat-essentials",Evaluate compliant affiliate links after MVP; no Amazon API connection planned. | Planned sprint: Future Backlog.,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},,,,,,,,,,,0|i000p8:,,,,,,,,,,,,,,,,,10120,EEFM-38,Business Development and Project Documentation,To Do,13/Dec/26 3:23 PM
+Sprint 1: Build Application Foundation,EEFM-33,10115,Epic,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:39 PM,19/Dec/26 7:03 PM,19/Dec/26 6:24 PM,,12/Dec/26 12:00 AM,0,"sprint-1---application-foundation,expat-essentials,mvp","Build the foundation for Expat Essentials France using React, Express, and PostgreSQL. This includes creating the GitHub repository, developing the homepage and backend, configuring the database, adding sample products, and testing the initial application components.",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,;13/Dec/26 7:24 PM;4299be66-d151-4334-b1b0-4b3a22b6162a;14400,,0,14400,,,0,18000,,,,ApprovalsCFValue{approvals=[]},,,,,{},ghx-label-5,,To Do,,,,,dark_teal,,,0|i000ps:,,,SPRINT1 Application Foundation,,,,,,,,,,,,,,,,,Done,19/Dec/26 7:03 PM
+Sprint 2: Integration and Docker,EEFM-34,10116,Epic,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 3:57 PM,19/Dec/26 7:03 PM,19/Dec/26 6:25 PM,,,0,,"During Sprint 2, I connected the React frontend to the Express backend and PostgreSQL database. I added product search and French alternatives. I also created Docker containers for the frontend and backend and used Docker Compose to run the complete application locally.",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,;13/Dec/26 7:25 PM;4299be66-d151-4334-b1b0-4b3a22b6162a;12600,,0,12600,,,0,12600,,,,ApprovalsCFValue{approvals=[]},,,,,{},ghx-label-5,,To Do,,,,,dark_teal,,,0|i000q5:,,,,,,,,,,,,,,,,,,,,Done,19/Dec/26 7:03 PM
+Sprint 3: CI/CD and Cloud Deployment,EEFM-35,10117,Epic,Done,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 4:15 PM,19/Dec/26 7:03 PM,19/Dec/26 6:28 PM,,14/Dec/26 12:00 AM,0,,"*Objective*
+
+Implement automated testing, container builds, and deployment of Expat Essentials France to Google Cloud Platform.
+
+*Completed implementation*
+
+* Configured GitHub Actions for frontend and backend testing.
+* Added automated frontend tests using Vitest and React Testing Library.
+* Added backend API tests.
+* Built Docker images for the React frontend and Express backend.
+* Configured Google Artifact Registry.
+* Deployed both services to Google Cloud Run.
+* Configured Workload Identity Federation.
+* Implemented deployment health checks and rollback safeguards.
+* Added PostgreSQL readiness verification.
+* Connected the production backend to Google Cloud SQL.
+
+*Verification*
+
+* Frontend and backend tests passed.
+* Docker images built successfully.
+* Production health and readiness endpoints returned successful responses.
+* The production products API returned five products and French alternatives.
+* Automated deployment and rollback evidence should be linked to the corresponding GitHub Actions runs.
+
+*Remaining verification*
+
+Confirm the latest successful automatic deployment from {{main}} and attach its GitHub Actions evidence.",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,;13/Dec/26 7:26 PM;4299be66-d151-4334-b1b0-4b3a22b6162a;20700,,0,20700,,,0,20700,,,,ApprovalsCFValue{approvals=[]},,,,,{},ghx-label-8,,To Do,,,,,dark_purple,,,0|i000qa:,,,,,,,,,,,,,,,,,,,,Done,19/Dec/26 7:03 PM
+Cloud Database and Application Integration,EEFM-36,10118,Epic,To Do,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 4:24 PM,13/Dec/26 7:28 PM,19/Dec/26 6:25 PM,,20/Dec/26 12:00 AM,0,,"Complete the cloud version of Expat Essentials France by selecting a database hosting solution, migrating the existing PostgreSQL database, and connecting the React frontend and Express backend. Google Cloud SQL is the preferred option because the application is already hosted on Google Cloud. The final hosting decision will be made during implementation.",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},ghx-label-10,,To Do,,,,,blue,,,0|i000qm:,,,,,,,,,,,,,,,,13/Dec/26 7:28 PM;712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921;Planning to create a Postgre SQL inside Google CLoud SQL for the project.,,,,To Do,13/Dec/26 4:24 PM
+Community Recommendations and Product Updates,EEFM-37,10119,Epic,To Do,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Medium,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 4:32 PM,13/Dec/26 4:32 PM,19/Dec/26 6:26 PM,,22/Dec/26 12:00 AM,0,,"This Epic will add features that allow people living in France to share product recommendations and suggest updates. Users will be able to recommend American products, suggest French alternatives, and share their experiences. An administrator will review submissions before they are published. This will help keep the database current without depending on the Amazon API.",,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},ghx-label-10,,To Do,,,,,blue,,,0|i000qq:,,,,,,,,,,,,,,,,,,,,To Do,13/Dec/26 4:32 PM
+Business Development and Project Documentation,EEFM-38,10120,Epic,To Do,EEFM,Expat Essentials France MVP,software,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,Low,,,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,13/Dec/26 4:35 PM,13/Dec/26 7:30 PM,19/Dec/26 6:26 PM,,22/Dec/26 12:00 AM,0,,This Epic will focus on preparing Expat Essentials France for possible future business opportunities and making sure project documentation is accessible. Future development may include affiliate marketing links to recommended products. The project will also maintain public access to Jira and Confluence documentation so the instructor can review development progress.,,Ed Powell,712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921,,,,,,,,,,,,ApprovalsCFValue{approvals=[]},,,,,{},ghx-label-13,,To Do,,,,,dark_green,,,0|i000r1:,,,,,,,,,,,,,,,,13/Dec/26 7:30 PM;712020:ce8b22f5-71dd-40b8-8527-6b6b4fb63921;Consider for the future to help finance the cost of hosting the site. ,,,,To Do,13/Dec/26 4:35 PM

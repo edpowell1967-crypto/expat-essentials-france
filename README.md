@@ -131,6 +131,191 @@ Open the local frontend at <http://localhost:5173>. Vite forwards its `/api/` re
 
 ## 6. Docker Containerization
 
+Expat Essentials France uses Docker to run the React frontend, Express backend, and PostgreSQL database in a consistent local environment.
+
+The repository includes:
+
+Dockerfile – A root-level multi-stage Dockerfile that builds the React frontend with Node.js and serves it using Nginx.
+
+frontend/Dockerfile – Builds the React frontend container.
+
+backend/Dockerfile – Builds the Express backend container.
+
+docker-compose.yml – Configures the frontend, backend, and PostgreSQL services.
+
+.dockerignore files – Exclude unnecessary files from Docker builds.
+
+.env.example – Provides a template for local environment variables.
+
+Docker Compose is the recommended way to run the complete application.
+
+Docker Quick Start
+
+Prerequisites
+
+Install:
+
+Git
+
+Docker Desktop with Docker Compose
+
+Make sure Docker Desktop is running before continuing.
+
+Step 1: Clone the repository
+
+Open Windows PowerShell and run:
+
+git clone https://github.com/edpowell1967-crypto/expat-essentials-france.git
+cd expat-essentials-france
+
+Step 2: Configure environment variables
+
+Create a local environment file:
+
+Copy-Item .env.example .env
+
+Open .env in a text editor and replace the example database password with a local development password.
+
+Do not commit .env or store production credentials in the repository.
+
+Step 3: Create the PostgreSQL volume
+
+The Docker Compose configuration uses an external named volume for persistent database storage.
+
+Create it using:
+
+docker volume create expat-essentials-france_postgres_data
+
+This preserves PostgreSQL data when application containers are stopped or recreated.
+
+Step 4: Validate Docker Compose
+
+docker compose config
+
+This checks the Compose configuration before starting the application.
+
+Step 5: Build and start the application
+
+docker compose up --build -d
+
+Docker Compose starts:
+
+PostgreSQL database
+
+Express backend
+
+React frontend served through Nginx
+
+Step 6: Verify the containers
+
+docker compose ps
+
+Confirm that the frontend, backend, and database containers are running.
+
+Step 7: Open the application
+
+Open the following address in your browser:
+
+http://localhost:8080
+
+The application should display the five sample American products and their French alternatives.
+
+Verify the Local API
+
+After the containers start, open PowerShell and run:
+
+Backend health check
+
+Invoke-RestMethod -Uri "http://localhost:8080/api/health" -Method Get
+
+Database readiness check
+
+Invoke-RestMethod -Uri "http://localhost:8080/api/ready" -Method Get
+
+Expected database response:
+
+status    : ready
+database  : connected
+
+Product catalog
+
+Invoke-RestMethod -Uri "http://localhost:8080/api/products" -Method Get
+
+A newly initialized database should return five products:
+
+Peanut butter
+
+Ranch dressing
+
+Baking soda
+
+Paper towels
+
+Cotton swabs
+
+Docker Troubleshooting
+
+If the application does not start correctly, use the following checks.
+
+Problem	Recommended action
+Docker command fails	Confirm Docker Desktop is running.
+Containers do not start	Run docker compose ps and inspect container logs.
+Frontend does not load	Check whether port 8080 is already being used.
+API requests fail	Inspect backend and frontend logs.
+Database connection fails	Check the local .env settings and PostgreSQL container status.
+Products are missing	Check database initialization and whether an existing persistent volume contains older data.
+Recent changes do not appear	Rebuild the containers using docker compose up --build -d.
+
+View container logs
+
+docker compose logs --tail=50 frontend
+docker compose logs --tail=50 backend
+docker compose logs --tail=50 db
+
+Check container status
+
+docker compose ps
+
+Check the PostgreSQL database
+
+docker compose exec db pg_isready
+``
+Stop the Application
+
+To stop the application without deleting the database volume:
+
+docker compose down
+
+The external PostgreSQL volume remains available for future use.
+
+Important: PostgreSQL initialization scripts generally execute only when the database is first initialized. Rebuilding containers does not automatically replace data already stored in a persistent volume.
+
+Standalone Frontend Docker Build
+
+The repository also includes a root-level Dockerfile for demonstrating a standalone frontend build.
+
+From the repository root:
+
+docker build -t expat-essentials-frontend-root .
+
+Run the container:
+
+docker run --rm -p 8081:80 expat-essentials-frontend-root
+
+Open:
+
+http://localhost:8081
+
+This demonstrates the React application running in an Nginx container.
+
+The standalone frontend image does not include PostgreSQL or the Express backend. Use Docker Compose for the complete application.
+
+Containerization Summary
+
+Docker provides a repeatable development environment for Expat Essentials France. Docker Compose manages the frontend, backend, and PostgreSQL services together, while the separate Dockerfiles support cloud deployment.
+
+The configuration also demonstrates environment-variable management, persistent database storage, container networking, and API communication through Nginx.
+
 The repository includes a root-level multi-stage `Dockerfile` for building the React frontend with Node.js and serving it with Nginx, as well as dedicated Dockerfiles at `frontend/Dockerfile` and `backend/Dockerfile`. The root image is a standalone frontend container; use Docker Compose for the complete frontend, backend, and PostgreSQL application.
 
 After creating `.env` and the external database volume as described above, start the full application from the repository root:
@@ -169,7 +354,6 @@ The application is deployed as separate frontend and backend services on Google 
 - **Region:** `europe-west9`
 - **Cloud Run services:** `expat-essentials-frontend`, `expat-essentials-backend`
 
-A production deployment recorded in the earlier README evidence completed on December 18, 2026, at 10:31 UTC (commit `5f6c037`). Jira issue EEFM-27 subsequently records that Product Suggestions was tested in production, but the export does not identify a deployment run or revision. Recheck GitHub Actions and the live endpoints before submission; revision identifiers can change. The backend reads database settings from environment variables. Cloud SQL connection settings are managed in Google Cloud and are not documented in the repository; no credentials are included here. The production `/api/ready` endpoint has returned `{"status":"ready","database":"connected"}`, confirming that the backend could query its configured database at the time it was checked.
 
 ### Production API checks
 
